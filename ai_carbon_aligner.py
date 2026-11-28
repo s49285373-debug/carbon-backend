@@ -26,6 +26,7 @@ FEEDBACK_FILE = BASE_DIR / "manual_corrections.json"
 BATCH_SIZE = 32
 SINGLE_EGG_GRAMS = 50.0
 EGG_KEYWORDS = ("雞蛋", "紅殼雞蛋", "鮮蛋")
+OPENAI_TIMEOUT_SECONDS = float(os.getenv("OPENAI_TIMEOUT_SECONDS", "8.0"))
 
 FOOD_HINTS = (
     "麵",
@@ -79,6 +80,11 @@ _CACHED_COLLECTION: Any = None
 _CACHED_SIGNATURE: Optional[str] = None
 
 
+def _is_vector_align_enabled() -> bool:
+    val = str(os.getenv("ENABLE_VECTOR_ALIGN", "1")).strip().lower()
+    return val not in ("0", "false", "no", "off")
+
+
 def _get_confidence_threshold() -> float:
     cfg = load_estimation_config()
     try:
@@ -108,7 +114,7 @@ def _get_openai_client() -> Optional[OpenAI]:
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
         return None
-    return OpenAI(api_key=api_key)
+    return OpenAI(api_key=api_key, timeout=OPENAI_TIMEOUT_SECONDS)
 
 
 def _compute_data_signature(
@@ -268,7 +274,6 @@ def _compute_effective_units(
             return (amount_val / 1000.0) * float(quantity)
         if is_weight == 1 and amount_unit in ("g", "ml"):
             return (amount_val / unit_to_base) * float(quantity)
-        # 蛋類係數以「顆/個」計量且輸入為公克(g)時，依單顆約 50g 換算顆數（150g -> 3 顆）
         if (
             is_weight == 0
             and declared_unit in ("顆", "個")
@@ -292,7 +297,6 @@ def _compute_fallback_units(
     if amount_val is not None and amount_val > 0:
         if amount_unit == "g":
             if _is_egg_item(item_name):
-                # 單顆約 50g；退回類別平均「份」時，以每 2 顆（100g）約當 1 份換算
                 egg_count = amount_val / SINGLE_EGG_GRAMS
                 return round(egg_count / 2.0, 4) * q
             return round(amount_val / 100.0, 4) * q
@@ -353,6 +357,7 @@ def _llm_rerank_and_score(
         resp = client.chat.completions.create(
             model=model_name,
             temperature=0,
+            timeout=OPENAI_TIMEOUT_SECONDS,
             response_format={"type": "json_object"},
             messages=[
                 {
@@ -512,42 +517,45 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
 
     top3: List[Dict[str, Any]] = []
     chroma_ok = False
-    try:
-        collection = _build_chroma_collection(force_rebuild=False)
-        query_res = collection.query(query_texts=[query_text], n_results=3)
+    if _is_vector_align_enabled():
+        try:
+            collection = _build_chroma_collection(force_rebuild=False)
+            query_res = collection.query(query_texts=[query_text], n_results=3)
 
-        metadatas_list = (query_res.get("metadatas") or [[]])[0]
-        distances_list = (query_res.get("distances") or [[]])[0]
+            metadatas_list = (query_res.get("metadatas") or [[]])[0]
+            distances_list = (query_res.get("distances") or [[]])[0]
 
-        for meta, dist in zip(metadatas_list, distances_list):
-            if not meta:
-                continue
-            d = max(0.0, float(dist))
-            similarity = round(max(0.0, min(1.0, math.exp(-d * 0.65))), 4)
-            cat_k = str(meta.get("category_key") or "food")
-            if _is_category_conflict(inferred_cat, cat_k):
-                similarity = round(max(0.0, similarity - 0.35), 4)
+            for meta, dist in zip(metadatas_list, distances_list):
+                if not meta:
+                    continue
+                d = max(0.0, float(dist))
+                similarity = round(max(0.0, min(1.0, math.exp(-d * 0.65))), 4)
+                cat_k = str(meta.get("category_key") or "food")
+                if _is_category_conflict(inferred_cat, cat_k):
+                    similarity = round(max(0.0, similarity - 0.35), 4)
 
-            total_kg, direct_kg, hidden_kg = _split_carbon_units(meta)
-            top3.append(
-                {
-                    "factor_code": str(meta.get("factor_code") or ""),
-                    "factor_name": str(meta.get("factor_name") or ""),
-                    "category_key": cat_k,
-                    "category_label": str(meta.get("category_label") or "餐飲食物"),
-                    "kg_co2e": total_kg,
-                    "direct_kg_co2e": direct_kg,
-                    "hidden_supply_kg_co2e": hidden_kg,
-                    "declared_unit": str(meta.get("declared_unit") or "件"),
-                    "unit_to_base_gram": float(meta.get("unit_to_base_gram") or 1.0),
-                    "is_weight_unit": int(meta.get("is_weight_unit") or 0),
-                    "source": str(meta.get("source") or "環境部產品碳足跡係數庫（MOENV CFP_P_02）"),
-                    "similarity": similarity,
-                }
-            )
-        top3.sort(key=lambda x: x["similarity"], reverse=True)
-        chroma_ok = True
-    except Exception:
+                total_kg, direct_kg, hidden_kg = _split_carbon_units(meta)
+                top3.append(
+                    {
+                        "factor_code": str(meta.get("factor_code") or ""),
+                        "factor_name": str(meta.get("factor_name") or ""),
+                        "category_key": cat_k,
+                        "category_label": str(meta.get("category_label") or "餐飲食物"),
+                        "kg_co2e": total_kg,
+                        "direct_kg_co2e": direct_kg,
+                        "hidden_supply_kg_co2e": hidden_kg,
+                        "declared_unit": str(meta.get("declared_unit") or "件"),
+                        "unit_to_base_gram": float(meta.get("unit_to_base_gram") or 1.0),
+                        "is_weight_unit": int(meta.get("is_weight_unit") or 0),
+                        "source": str(meta.get("source") or "環境部產品碳足跡係數庫（MOENV CFP_P_02）"),
+                        "similarity": similarity,
+                    }
+                )
+            top3.sort(key=lambda x: x["similarity"], reverse=True)
+            chroma_ok = True
+        except Exception:
+            top3 = _keyword_fallback_candidates(query_text, factors_all)
+    else:
         top3 = _keyword_fallback_candidates(query_text, factors_all)
 
     reranked = _llm_rerank_and_score(f"{norm_info['canonical_name']} ({req.item_name})", top3)
