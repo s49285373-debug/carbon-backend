@@ -24,6 +24,8 @@ BASE_DIR = Path(__file__).resolve().parent
 CHROMA_DIR = BASE_DIR / "chroma_store"
 FEEDBACK_FILE = BASE_DIR / "manual_corrections.json"
 BATCH_SIZE = 32
+SINGLE_EGG_GRAMS = 50.0
+EGG_KEYWORDS = ("雞蛋", "紅殼雞蛋", "鮮蛋")
 
 FOOD_HINTS = (
     "麵",
@@ -243,22 +245,37 @@ def _build_chroma_collection(force_rebuild: bool = False) -> Any:
     return collection
 
 
+def _is_egg_item(text: str) -> bool:
+    return any(k in text for k in EGG_KEYWORDS)
+
+
 def _compute_effective_units(
     meta: Dict[str, Any],
     quantity: float,
     amount_val: Optional[float],
     amount_unit: Optional[str],
     unit_scale: float = 1.0,
+    item_name: str = "",
 ) -> float:
     is_weight = int(meta.get("is_weight_unit") or 0)
     unit_to_base = float(meta.get("unit_to_base_gram") or 1.0)
     declared_unit = str(meta.get("declared_unit") or "").strip().lower()
+    factor_name = str(meta.get("factor_name") or "")
+    combined_name = f"{item_name} {factor_name}"
 
     if amount_val is not None and amount_val > 0 and unit_to_base > 0:
         if declared_unit in ("l", "公升") and amount_unit in ("ml", "g"):
             return (amount_val / 1000.0) * float(quantity)
         if is_weight == 1 and amount_unit in ("g", "ml"):
             return (amount_val / unit_to_base) * float(quantity)
+        # 蛋類係數以「顆/個」計量且輸入為公克(g)時，依單顆約 50g 換算顆數（150g -> 3 顆）
+        if (
+            is_weight == 0
+            and declared_unit in ("顆", "個")
+            and amount_unit == "g"
+            and _is_egg_item(combined_name)
+        ):
+            return (amount_val / SINGLE_EGG_GRAMS) * float(quantity)
 
     return float(quantity) * (float(unit_scale) if unit_scale > 0 else 1.0)
 
@@ -268,19 +285,21 @@ def _compute_fallback_units(
     amount_val: Optional[float],
     amount_unit: Optional[str],
     cat_key: str,
+    item_name: str = "",
 ) -> float:
     """低信心退回類別平均時，避免把公克/毫升數值直接當份數放大。"""
     q = float(quantity)
     if amount_val is not None and amount_val > 0:
         if amount_unit == "g":
-            # 蛋類以單顆約 50g 估算；一般食材/食物以 100g 為一份估算
+            if _is_egg_item(item_name):
+                # 單顆約 50g；退回類別平均「份」時，以每 2 顆（100g）約當 1 份換算
+                egg_count = amount_val / SINGLE_EGG_GRAMS
+                return round(egg_count / 2.0, 4) * q
             return round(amount_val / 100.0, 4) * q
         if amount_unit == "ml":
-            # 飲品以 500ml 為一杯基準估算
             base_ml = 500.0 if cat_key == "beverage" else 250.0
             return round(amount_val / base_ml, 4) * q
 
-    # 若未在字串寫出單位，但 quantity 明顯是公克/毫升數值（例如誤傳 150）
     if q >= 50.0 and cat_key in ("food", "beverage"):
         return round(q / 100.0, 4)
 
@@ -458,7 +477,12 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
         fb = feedback[fb_key]
         base_kg, direct_unit, hidden_unit = _split_carbon_units(fb)
         effective_units = _compute_effective_units(
-            fb, float(req.quantity), amount_val, amount_unit, unit_scale=1.0
+            fb,
+            float(req.quantity),
+            amount_val,
+            amount_unit,
+            unit_scale=1.0,
+            item_name=req.item_name,
         )
         total_kg = round(base_kg * effective_units, 4)
         fb_source = str(fb.get("source") or "人工校正記憶（manual_corrections.json）")
@@ -566,7 +590,13 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
 
         cat_info = averages[cat_key]
         avg_kg = float(cat_info.get("avg_kg_co2e") or cat_info.get("kg_co2e") or 0.0)
-        eff_units = _compute_fallback_units(float(req.quantity), amount_val, amount_unit, cat_key)
+        eff_units = _compute_fallback_units(
+            float(req.quantity),
+            amount_val,
+            amount_unit,
+            cat_key,
+            item_name=req.item_name,
+        )
         est_total = round(avg_kg * eff_units, 4)
         est_source = "系統估算設定檔（carbon_estimation_config.json）"
 
@@ -610,6 +640,7 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
         amount_val,
         amount_unit,
         unit_scale=unit_scale if amount_val is None else 1.0,
+        item_name=req.item_name,
     )
     total_kg_co2e = round(base_kg * effective_units, 4)
     matched_source = str(best.get("source") or "環境部產品碳足跡係數庫（MOENV CFP_P_02）")
