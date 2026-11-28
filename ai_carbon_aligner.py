@@ -25,7 +25,7 @@ CHROMA_DIR = BASE_DIR / "chroma_store"
 FEEDBACK_FILE = BASE_DIR / "manual_corrections.json"
 BATCH_SIZE = 32
 SINGLE_EGG_GRAMS = 50.0
-EGG_KEYWORDS = ("雞蛋", "紅殼雞蛋", "鮮蛋")
+EGG_KEYWORDS = ("雞蛋", "紅殼雞蛋", "鮮蛋", "蛋")
 OPENAI_TIMEOUT_SECONDS = float(os.getenv("OPENAI_TIMEOUT_SECONDS", "8.0"))
 
 FOOD_HINTS = (
@@ -255,6 +255,16 @@ def _is_egg_item(text: str) -> bool:
     return any(k in text for k in EGG_KEYWORDS)
 
 
+def _has_egg_mismatch(query_text: str, candidate: Dict[str, Any]) -> bool:
+    """若查詢為蛋類品項，但候選係數名稱與關鍵字都不含『蛋』字，視為品項誤配。"""
+    if not _is_egg_item(query_text):
+        return False
+    cand_name = str(candidate.get("factor_name") or "")
+    kw_list = candidate.get("keywords") or []
+    kw_text = "、".join(kw_list) if isinstance(kw_list, list) else str(kw_list)
+    return not _is_egg_item(f"{cand_name} {kw_text}")
+
+
 def _compute_effective_units(
     meta: Dict[str, Any],
     quantity: float,
@@ -365,7 +375,7 @@ def _llm_rerank_and_score(
                     "content": (
                         "你是台灣環境部產品碳足跡語意對齊助手。請根據輸入的發票或消費品項名稱，"
                         "從候選排放係數中選出最貼切且同類別的一筆，並給出 0.0 到 1.0 的信心分數 confidence。"
-                        "若候選皆不貼切或跨大類錯誤，請給較低信心分數（< 0.75）。"
+                        "若候選皆不貼切、跨大類錯誤或品項屬性不符（例如輸入蛋類但候選不是蛋類），請給較低信心分數（< 0.50）。"
                         '僅回傳 JSON：{"factor_code": "...", "confidence": 0.0, "reason": "..."}'
                     ),
                 },
@@ -380,6 +390,8 @@ def _llm_rerank_and_score(
 
         for c in candidates:
             if c["factor_code"] == chosen_code:
+                if _has_egg_mismatch(item_name, c):
+                    conf = min(conf, 0.35)
                 return {
                     **c,
                     "confidence": max(0.0, min(1.0, conf)),
@@ -406,6 +418,8 @@ def _keyword_fallback_candidates(
             sim = 0.88 if hit else 0.78
             if _is_category_conflict(inferred_cat, str(f.get("category_key") or "")):
                 sim -= 0.35
+            if _has_egg_mismatch(query_text, f):
+                sim -= 0.55
             total_kg, direct_kg, hidden_kg = _split_carbon_units(f)
 
             matched.append(
@@ -421,6 +435,7 @@ def _keyword_fallback_candidates(
                     "unit_to_base_gram": float(f.get("unit_to_base_gram") or 1.0),
                     "is_weight_unit": int(f.get("is_weight_unit") or 0),
                     "source": str(f.get("source") or "環境部產品碳足跡係數庫（MOENV CFP_P_02）"),
+                    "keywords": kw_list,
                     "similarity": round(max(0.0, min(1.0, sim)), 4),
                 }
             )
@@ -466,12 +481,14 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
     feedback = _load_feedback_map()
     averages = get_category_averages()
     factors_all = get_all_emission_factors()
+    factor_by_code = {str(f.get("factor_code") or ""): f for f in factors_all}
     amount_val, amount_unit = extract_measure_from_text(req.item_name)
     default_cat = req.fallback_category_key if req.fallback_category_key in averages else cfg_fallback
     inferred_cat = _infer_category_from_name(
         f"{req.item_name} {norm_info['cleaned_name']} {norm_info['canonical_name']}",
         default_cat,
     )
+    egg_query_context = f"{req.item_name} {norm_info['cleaned_name']} {norm_info['canonical_name']} {query_text}"
 
     fb_key = (
         req.item_name
@@ -531,13 +548,21 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
                 d = max(0.0, float(dist))
                 similarity = round(max(0.0, min(1.0, math.exp(-d * 0.65))), 4)
                 cat_k = str(meta.get("category_key") or "food")
+                code_str = str(meta.get("factor_code") or "")
+                raw_factor = factor_by_code.get(code_str, {})
+                cand_info = {
+                    "factor_name": str(meta.get("factor_name") or ""),
+                    "keywords": raw_factor.get("keywords") or [],
+                }
                 if _is_category_conflict(inferred_cat, cat_k):
                     similarity = round(max(0.0, similarity - 0.35), 4)
+                if _has_egg_mismatch(egg_query_context, cand_info):
+                    similarity = round(max(0.0, similarity - 0.55), 4)
 
                 total_kg, direct_kg, hidden_kg = _split_carbon_units(meta)
                 top3.append(
                     {
-                        "factor_code": str(meta.get("factor_code") or ""),
+                        "factor_code": code_str,
                         "factor_name": str(meta.get("factor_name") or ""),
                         "category_key": cat_k,
                         "category_label": str(meta.get("category_label") or "餐飲食物"),
@@ -564,14 +589,13 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
         confidence = float(reranked["confidence"])
     elif top3:
         best = dict(top3[0])
-        kw_hit = norm_info["alias_matched"]
-        if not kw_hit:
-            for f in factors_all:
-                if f.get("factor_code") == best["factor_code"]:
-                    for kw in f.get("keywords") or []:
-                        if kw and str(kw).lower() in query_text.lower():
-                            kw_hit = True
-                            break
+        kw_hit = False
+        for f in factors_all:
+            if f.get("factor_code") == best["factor_code"]:
+                for kw in f.get("keywords") or []:
+                    if kw and str(kw).lower() in query_text.lower():
+                        kw_hit = True
+                        break
         base_conf = best["similarity"] if chroma_ok else max(best["similarity"], 0.82)
         confidence = round(min(0.95, max(base_conf, 0.86 if kw_hit else base_conf)), 4)
         best["confidence"] = confidence
@@ -579,11 +603,18 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
         best = None
         confidence = 0.0
 
+    best_raw = factor_by_code.get(str((best or {}).get("factor_code") or ""), {})
+    egg_mismatch = bool(
+        best and _has_egg_mismatch(egg_query_context, {**best_raw, **best})
+    )
+    if egg_mismatch:
+        confidence = min(confidence, 0.35)
+
     category_conflict = bool(
         best and _is_category_conflict(inferred_cat, str(best.get("category_key") or ""))
     )
 
-    if best is None or confidence < threshold or category_conflict:
+    if best is None or confidence < threshold or category_conflict or egg_mismatch:
         cat_key = (
             inferred_cat
             if inferred_cat in averages
@@ -608,14 +639,19 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
         est_total = round(avg_kg * eff_units, 4)
         est_source = "系統估算設定檔（carbon_estimation_config.json）"
 
-        conflict_reason = (
-            f"候選係數類別（{best.get('category_label')}）與推斷類別（{cat_info.get('label', cat_key)}）不符，改走類別平均估算"
-            if category_conflict and best
-            else (
+        if egg_mismatch and best:
+            conflict_reason = (
+                f"輸入含蛋類品項但候選係數（{best.get('factor_name')}）非蛋類，改走 {cat_info.get('label', cat_key)} 類別平均估算"
+            )
+        elif category_conflict and best:
+            conflict_reason = (
+                f"候選係數類別（{best.get('category_label')}）與推斷類別（{cat_info.get('label', cat_key)}）不符，改走類別平均估算"
+            )
+        else:
+            conflict_reason = (
                 cat_info.get("basis")
                 or f"信心分數 {confidence} 低於門檻 {threshold}，依 {cat_info.get('label', cat_key)} 類別平均係數（{avg_kg} kg CO2e）× 有效單位 {eff_units} 估算"
             )
-        )
 
         return {
             "item_name": req.item_name,
