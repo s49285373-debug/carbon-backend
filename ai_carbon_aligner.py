@@ -417,6 +417,15 @@ def _compute_effective_units(
             if pack_ml > 0:
                 return (amount_val / pack_ml) * float(quantity)
 
+    # 品名直接寫明件數（例：「鮮蛋 10顆」「衛生紙 x10包」），且係數本身以該計數單位計時，乘上件數
+    unit_core = re.sub(r"\(.*?\)", "", declared_unit).strip()
+    if is_weight == 0 and unit_core in ("顆", "個", "包"):
+        m = re.search(r"[xX×*]?\s*(\d{1,3})\s*" + re.escape(unit_core) + r"(?!\S*\d)", item_name or "")
+        if m and (unit_core == "包" or _is_egg_item(combined_name)):
+            count = int(m.group(1))
+            if 1 < count <= 100:
+                return float(count) * float(quantity)
+
     # unit_scale（別名表的每份公斤／公升數）只適用於以公斤、公升為單位的係數；
     # 舊版連「顆」「包」等計數單位也乘上，導致 1 顆雞蛋被縮成 0.06 顆
     if is_weight == 1 or is_litre:
@@ -477,6 +486,11 @@ def _is_category_conflict(inferred_cat: str, matched_cat: str) -> bool:
     return False
 
 
+# 只描述包裝方式、不代表商品本身的關鍵字（例：「瓶裝」會讓「瓶裝水」誤配到「啤酒(瓶裝)」）
+_PACKAGING_WORD = re.compile(
+    r"^(?:瓶裝|罐裝|盒裝|袋裝|桶裝|箱裝|紙箱|收縮膜|鋁箔包裝|鋁箔包|寶特瓶裝|寶特瓶|軟管包裝|瓶裝包裝|PET包裝|包裝|散裝|冷凍|冷藏|生鮮|台灣|臺灣|國產|進口|原味)$",
+    re.I,
+)
 _UNIT_TOKEN = re.compile(r"^(?:ml|g|kg|l|cc|pcs|公克|公斤|公升|毫升|克|包|瓶|罐|盒|顆|個|片|袋|入|抽)$", re.I)
 
 
@@ -486,6 +500,8 @@ def _usable_keyword(kw: str) -> bool:
     if len(k) < 2 or _UNIT_TOKEN.fullmatch(k):
         return False
     if re.fullmatch(r"[A-Za-z0-9\-+.]{1,3}", k):
+        return False
+    if _PACKAGING_WORD.fullmatch(k):
         return False
     return True
 
