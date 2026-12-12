@@ -1,8 +1,14 @@
-fastapi
-uvicorn
-pymysql
-cryptography
-bcrypt
-pydantic
-chromadb
-openai
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pymysql>=1.1
+cryptography>=42
+certifi>=2024.2.2
+python-dotenv>=1.0
+bcrypt>=4.1
+pydantic>=2.6
+PyJWT>=2.8
+openai>=1.30
+# 選用：向量語意檢索（記憶體需求較大，免費主機建議不要裝，並設 ENABLE_VECTOR_ALIGN=0）
+#   pip install -r requirements-vector.txt
+# 選用：設定 FIREBASE_CREDENTIALS_JSON 後才會用到（管理者推播）
+# firebase-admin>=6.5

@@ -130,8 +130,7 @@
         "滷肉飯",
         "控肉飯",
         "排骨飯",
-        "雞腿飯",
-        "白飯"
+        "雞腿飯"
       ]
     },
     {
@@ -240,6 +239,33 @@
         "洗碗精",
         "垃圾袋",
         "塑膠袋"
+      ]
+    },
+    {
+      "canonical_name": "米飯",
+      "search_query": "有機越光米 白米 米飯",
+      "fallback_category": "food",
+      "unit_to_kg_or_l": 0.2,
+      "keywords": [
+        "白飯",
+        "米飯",
+        "白米飯",
+        "五穀飯",
+        "糙米飯",
+        "白米"
+      ]
+    },
+    {
+      "canonical_name": "雞肉",
+      "search_query": "白肉雞 雞肉",
+      "fallback_category": "food",
+      "unit_to_kg_or_l": 0.15,
+      "keywords": [
+        "雞胸肉",
+        "雞腿",
+        "雞肉",
+        "雞排",
+        "炸雞"
       ]
     }
   ]

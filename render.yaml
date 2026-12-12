@@ -1,0 +1,35 @@
+# Render Blueprint：在 Render 選 New > Blueprint，連到這個 GitHub repo 即可一次建立後端服務。
+# 資料庫請另外在 TiDB Cloud 建立，再把連線資訊填到下面標 sync: false 的環境變數。
+services:
+  - type: web
+    name: carbon-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ENABLE_VECTOR_ALIGN
+        value: "0"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: carbon_db
+      - key: DB_SSL
+        value: "true"
+      - key: ADMIN_PHONES
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false

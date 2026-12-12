@@ -1,10 +1,32 @@
 {
   "confidence_threshold": 0.75,
   "fallback_category_key": "food",
+  "electricity_factor": {
+    "kg_co2e_per_kwh": 0.471,
+    "basis": "經濟部能源署 114 年度民生住宅電力排碳係數 0.471 kg CO2e/度（公用售電業為 0.467）"
+  },
+  "high_carbon_item_kg": 0.5,
+  "weekly_alert": {
+    "threshold_kg": 15,
+    "basis": "每週（週一至週日）消費碳排超過此門檻時提醒一般民眾，可依專題需求調整"
+  },
+  "alert": {
+    "pending_threshold": 15,
+    "cooldown_hours": 6
+  },
   "carbon_split": {
     "direct_ratio": 0.7,
     "hidden_ratio": 0.3,
     "basis": "依系統碳排拆算規則將總碳排量區分為直接碳足跡與供應鏈隱形碳成本"
+  },
+  "display_categories": {
+    "food": "食品飲料",
+    "beverage": "食品飲料",
+    "packaging": "包裝耗材",
+    "living": "日用品",
+    "utility": "日用品",
+    "transport": "日用品",
+    "electronics": "日用品"
   },
   "category_averages": {
     "food": {
@@ -25,6 +47,12 @@
       "unit": "件",
       "basis": "生活日用品類別平均估算係數"
     },
+    "packaging": {
+      "label": "包裝耗材",
+      "kg_co2e": 0.1,
+      "unit": "件",
+      "basis": "包裝耗材類別平均估算係數"
+    },
     "transport": {
       "label": "運輸交通",
       "kg_co2e": 0.25,
@@ -33,9 +61,9 @@
     },
     "utility": {
       "label": "水電瓦斯",
-      "kg_co2e": 0.5,
+      "kg_co2e": 0.471,
       "unit": "度/單位",
-      "basis": "水電能源類別平均估算係數"
+      "basis": "水電能源類別平均估算係數（以民生住宅電力排碳係數計）"
     },
     "electronics": {
       "label": "電子產品",
@@ -43,5 +71,56 @@
       "unit": "件",
       "basis": "電子設備類別平均估算係數"
     }
-  }
+  },
+  "advice_groups": [
+    {
+      "name": "紅肉改白肉或豆製品",
+      "match": "牛肉|牛排|牛腩",
+      "alt_keywords": [
+        "豆腐",
+        "豆干",
+        "白肉雞",
+        "雞肉"
+      ],
+      "saving_ntd_per_unit": 30
+    },
+    {
+      "name": "豬肉改白肉或豆製品",
+      "match": "豬肉|排骨|豬肋|控肉|滷肉|五花",
+      "alt_keywords": [
+        "豆腐",
+        "豆干",
+        "白肉雞",
+        "雞肉"
+      ],
+      "saving_ntd_per_unit": 20
+    },
+    {
+      "name": "乳品改植物奶",
+      "match": "鮮乳|鮮奶|牛乳|牛奶|調味乳",
+      "alt_keywords": [
+        "豆漿"
+      ],
+      "saving_ntd_per_unit": 15
+    },
+    {
+      "name": "瓶裝水改自來水",
+      "match": "瓶裝水|礦泉水|飲用水",
+      "alt_keywords": [
+        "自來水"
+      ],
+      "saving_ntd_per_unit": 20
+    },
+    {
+      "name": "包裝飲料改小容量",
+      "match": "紅茶|綠茶|奶茶|烏龍|可樂|汽水",
+      "alt_keywords": [
+        "紅茶(250ml",
+        "綠茶(250ml",
+        "奶茶(250ml"
+      ],
+      "saving_ntd_per_unit": 5
+    }
+  ],
+  "advice_basis": "替代品須為標準碳排放係數庫中、屬於同一相似機能群組的品項；以相同份量分別計算原品項與替代品碳排，差額即為預估減碳量。預估省下金額為各群組設定之估計值。"
 }

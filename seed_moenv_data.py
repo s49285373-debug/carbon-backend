@@ -3,7 +3,6 @@ import json
 import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
-from urllib.parse import urlparse
 
 import pymysql
 
@@ -103,59 +102,17 @@ def collect_emission_factors(
 
 
 def get_mysql_connection() -> pymysql.connections.Connection:
-    host = os.getenv("MYSQL_HOST") or os.getenv("MYSQLHOST") or os.getenv("DB_HOST")
-    port_raw = os.getenv("MYSQL_PORT") or os.getenv("MYSQLPORT") or os.getenv("DB_PORT")
-    user = os.getenv("MYSQL_USER") or os.getenv("MYSQLUSER") or os.getenv("DB_USER")
-    password = (
-        os.getenv("MYSQL_PASSWORD")
-        or os.getenv("MYSQLPASSWORD")
-        or os.getenv("DB_PASSWORD")
-    )
-    database = (
-        os.getenv("MYSQL_DATABASE")
-        or os.getenv("MYSQLDATABASE")
-        or os.getenv("DB_NAME")
-    )
+    """與主程式共用 db.py 的連線設定（DB_* / MYSQL* / MYSQL_URL）。"""
+    from db import get_db_connection
 
-    db_url = (
-        os.getenv("MYSQL_URL")
-        or os.getenv("MYSQL_PUBLIC_URL")
-        or os.getenv("DATABASE_URL")
-    )
-    if (not host or not user or not database) and db_url:
-        parsed = urlparse(db_url)
-        host = host or parsed.hostname or "127.0.0.1"
-        port_raw = port_raw or str(parsed.port or 3306)
-        user = user or (parsed.username or "root")
-        password = password if password is not None else (parsed.password or "")
-        database = database or parsed.path.lstrip("/")
-
-    return pymysql.connect(
-        host=host or "127.0.0.1",
-        port=int(port_raw or "3306"),
-        user=user or "root",
-        password=password if password is not None else "",
-        database=database or "carbon_db",
-        charset="utf8mb4",
-        autocommit=False,
-    )
+    return get_db_connection()
 
 
-def ensure_emission_factors_columns(cursor: pymysql.cursors.Cursor) -> None:
-    """確保 emission_factors 具備 direct_kg_co2e 與 hidden_supply_kg_co2e 欄位"""
-    cursor.execute("SHOW COLUMNS FROM emission_factors")
-    existing_cols = {
-        str(row[0] if not isinstance(row, dict) else row.get("Field"))
-        for row in cursor.fetchall()
-    }
-    if "direct_kg_co2e" not in existing_cols:
-        cursor.execute(
-            "ALTER TABLE emission_factors ADD COLUMN direct_kg_co2e DECIMAL(12,6) NULL AFTER kg_co2e"
-        )
-    if "hidden_supply_kg_co2e" not in existing_cols:
-        cursor.execute(
-            "ALTER TABLE emission_factors ADD COLUMN hidden_supply_kg_co2e DECIMAL(12,6) NULL AFTER direct_kg_co2e"
-        )
+def ensure_emission_factors_columns(cursor) -> None:
+    """建立／補齊 emission_factors 資料表欄位（含資料來源欄位）。"""
+    from db import ensure_schema
+
+    ensure_schema()
 
 
 def seed_emission_factors(rows: List[Dict[str, Any]], source_info: Dict[str, Any]) -> int:
@@ -236,6 +193,15 @@ def seed_emission_factors(rows: List[Dict[str, Any]], source_info: Dict[str, Any
         with conn.cursor() as cursor:
             ensure_emission_factors_columns(cursor)
             cursor.executemany(sql, params_list)
+            # 移除舊版誤收、已不在種子資料中的 MOENV 係數
+            keep = [p[0] for p in params_list if p[0].startswith("MOENV-")]
+            if keep:
+                placeholders = ",".join(["%s"] * len(keep))
+                cursor.execute(
+                    f"DELETE FROM emission_factors WHERE factor_code LIKE 'MOENV-%%' "
+                    f"AND factor_code NOT IN ({placeholders})",
+                    keep,
+                )
         conn.commit()
         return len(params_list)
     except Exception:

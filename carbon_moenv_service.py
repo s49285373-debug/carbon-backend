@@ -1,12 +1,14 @@
 import json
-import os
+import threading
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from urllib.parse import urlparse
 
-import pymysql
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
+
+from auth import get_current_user
+from db import try_get_db_connection
 
 router = APIRouter(prefix="/api/carbon", tags=["Carbon MOENV Service"])
 
@@ -21,19 +23,37 @@ DEFAULT_CATEGORY_AVERAGES: Dict[str, Dict[str, Any]] = {
     "living": {"label": "生活民生", "avg_kg_co2e": 0.78, "unit": "件"},
     "transport": {"label": "運輸交通", "avg_kg_co2e": 0.12, "unit": "公里"},
     "electronics": {"label": "電子產品", "avg_kg_co2e": 18.5, "unit": "件"},
+    "packaging": {"label": "包裝耗材", "avg_kg_co2e": 0.1, "unit": "件"},
 }
+
+DEFAULT_DISPLAY_CATEGORIES: Dict[str, str] = {
+    "food": "食品飲料",
+    "beverage": "食品飲料",
+    "packaging": "包裝耗材",
+}
+PACKAGING_NAME_HINTS = ("袋", "吸管", "紙杯", "塑膠杯", "餐盒", "便當盒", "紙箱", "保鮮膜", "包材")
+
+_FACTOR_CACHE: Dict[str, Any] = {"at": 0.0, "data": None}
+_FACTOR_CACHE_TTL = 30.0
+_FACTOR_LOCK = threading.Lock()
 
 
 def load_estimation_config() -> Dict[str, Any]:
     default_cfg: Dict[str, Any] = {
         "confidence_threshold": 0.75,
         "fallback_category_key": "food",
+        "electricity_factor": {"kg_co2e_per_kwh": 0.471, "basis": "民生住宅電力排碳係數"},
+        "high_carbon_item_kg": 0.5,
+        "alert": {"pending_threshold": 15, "cooldown_hours": 6},
+        "weekly_alert": {"threshold_kg": 15},
         "carbon_split": {
             "direct_ratio": 0.70,
             "hidden_ratio": 0.30,
             "basis": "依系統碳排拆算規則區分為直接碳足跡與隱形碳成本",
         },
+        "display_categories": {},
         "category_averages": {},
+        "advice_groups": [],
     }
     if CONFIG_JSON_PATH.exists():
         try:
@@ -41,14 +61,30 @@ def load_estimation_config() -> Dict[str, Any]:
                 loaded = json.load(f)
                 if isinstance(loaded, dict):
                     merged = {**default_cfg, **loaded}
-                    merged["carbon_split"] = {
-                        **default_cfg["carbon_split"],
-                        **(loaded.get("carbon_split") or {}),
-                    }
+                    for key in ("carbon_split", "electricity_factor", "alert", "weekly_alert"):
+                        merged[key] = {**default_cfg[key], **(loaded.get(key) or {})}
                     return merged
         except Exception:
             pass
     return default_cfg
+
+
+def get_electricity_factor() -> float:
+    cfg = load_estimation_config()
+    try:
+        val = float((cfg.get("electricity_factor") or {}).get("kg_co2e_per_kwh", 0.471))
+        return val if val > 0 else 0.471
+    except (TypeError, ValueError):
+        return 0.471
+
+
+def to_display_category(category_key: str, item_name: str = "") -> str:
+    """將細分類別對應至碳帳本三大類：食品飲料／日用品／包裝耗材（表 4-1-1-2-1-2-1-1）。"""
+    if any(h in (item_name or "") for h in PACKAGING_NAME_HINTS):
+        return "包裝耗材"
+    cfg_map = load_estimation_config().get("display_categories") or {}
+    mapping = {**DEFAULT_DISPLAY_CATEGORIES, **cfg_map}
+    return mapping.get(category_key or "", "日用品")
 
 
 def get_carbon_split() -> Dict[str, Any]:
@@ -80,48 +116,6 @@ def load_seed_data() -> Dict[str, Any]:
         "category_averages": DEFAULT_CATEGORY_AVERAGES,
         "emission_factors": [],
     }
-
-
-def _get_mysql_connection() -> Optional[pymysql.connections.Connection]:
-    host = os.getenv("MYSQL_HOST") or os.getenv("MYSQLHOST") or os.getenv("DB_HOST")
-    port_raw = os.getenv("MYSQL_PORT") or os.getenv("MYSQLPORT") or os.getenv("DB_PORT")
-    user = os.getenv("MYSQL_USER") or os.getenv("MYSQLUSER") or os.getenv("DB_USER")
-    password = (
-        os.getenv("MYSQL_PASSWORD")
-        or os.getenv("MYSQLPASSWORD")
-        or os.getenv("DB_PASSWORD")
-    )
-    database = (
-        os.getenv("MYSQL_DATABASE")
-        or os.getenv("MYSQLDATABASE")
-        or os.getenv("DB_NAME")
-    )
-
-    db_url = (
-        os.getenv("MYSQL_URL")
-        or os.getenv("MYSQL_PUBLIC_URL")
-        or os.getenv("DATABASE_URL")
-    )
-    if (not host or not user or not database) and db_url:
-        parsed = urlparse(db_url)
-        host = host or parsed.hostname
-        port_raw = port_raw or str(parsed.port or 3306)
-        user = user or parsed.username
-        password = password if password is not None else (parsed.password or "")
-        database = database or parsed.path.lstrip("/")
-
-    if not host or not user or not database:
-        return None
-
-    return pymysql.connect(
-        host=host,
-        port=int(port_raw or "3306"),
-        user=user,
-        password=password if password is not None else "",
-        database=database,
-        charset="utf8mb4",
-        cursorclass=pymysql.cursors.DictCursor,
-    )
 
 
 def _normalize_factor_row(r: Dict[str, Any]) -> Dict[str, Any]:
@@ -165,38 +159,67 @@ def _normalize_factor_row(r: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def get_all_emission_factors() -> List[Dict[str, Any]]:
+def invalidate_factor_cache() -> None:
+    with _FACTOR_LOCK:
+        _FACTOR_CACHE["at"] = 0.0
+        _FACTOR_CACHE["data"] = None
+
+
+def _load_factors_uncached() -> List[Dict[str, Any]]:
     seed = load_seed_data()
     seed_factors = [_normalize_factor_row(f) for f in seed.get("emission_factors", [])]
     seed_by_code = {f["factor_code"]: f for f in seed_factors if f.get("factor_code")}
 
-    conn = _get_mysql_connection()
+    conn = try_get_db_connection()
     if conn is not None:
         try:
             with conn.cursor() as cursor:
                 cursor.execute("SELECT * FROM emission_factors ORDER BY factor_code ASC")
                 rows = cursor.fetchall()
-                if rows:
-                    merged: Dict[str, Dict[str, Any]] = dict(seed_by_code)
-                    for r in rows:
-                        norm = _normalize_factor_row(r)
-                        code = norm["factor_code"]
-                        if code in seed_by_code:
-                            base = seed_by_code[code]
-                            if not norm["keywords"] and base.get("keywords"):
-                                norm["keywords"] = base["keywords"]
-                            if r.get("direct_kg_co2e") is None and base.get("direct_kg_co2e") is not None:
-                                norm["direct_kg_co2e"] = base["direct_kg_co2e"]
-                            if r.get("hidden_supply_kg_co2e") is None and base.get("hidden_supply_kg_co2e") is not None:
-                                norm["hidden_supply_kg_co2e"] = base["hidden_supply_kg_co2e"]
-                        merged[code] = norm
-                    return sorted(merged.values(), key=lambda x: x["factor_code"])
+            if rows:
+                # 資料庫為主（管理者維護後的最新值），種子檔僅補足缺漏欄位
+                merged: Dict[str, Dict[str, Any]] = {}
+                for r in rows:
+                    norm = _normalize_factor_row(r)
+                    code = norm["factor_code"]
+                    base = seed_by_code.get(code)
+                    if base:
+                        if not norm["keywords"] and base.get("keywords"):
+                            norm["keywords"] = base["keywords"]
+                        if not norm.get("source") and base.get("source"):
+                            norm["source"] = base["source"]
+                    if not norm.get("source"):
+                        norm["source"] = str(r.get("source_name") or "環境部產品碳足跡係數庫（MOENV CFP_P_02）")
+                    merged[code] = norm
+                return sorted(merged.values(), key=lambda x: x["factor_code"])
         except Exception:
             pass
         finally:
             conn.close()
 
     return seed_factors
+
+
+def get_all_emission_factors() -> List[Dict[str, Any]]:
+    """標準碳排放係數（含 30 秒快取，管理者維護後會主動清除）。"""
+    with _FACTOR_LOCK:
+        cached = _FACTOR_CACHE["data"]
+        if cached is not None and time.time() - _FACTOR_CACHE["at"] < _FACTOR_CACHE_TTL:
+            return cached
+    data = _load_factors_uncached()
+    with _FACTOR_LOCK:
+        _FACTOR_CACHE["data"] = data
+        _FACTOR_CACHE["at"] = time.time()
+    return data
+
+
+def get_factor_by_code(code: Optional[str]) -> Optional[Dict[str, Any]]:
+    if not code:
+        return None
+    for f in get_all_emission_factors():
+        if f.get("factor_code") == code:
+            return f
+    return None
 
 
 def get_category_averages() -> Dict[str, Dict[str, Any]]:
@@ -241,7 +264,10 @@ class EstimateRequest(BaseModel):
 
 
 @router.get("/factors")
-def list_factors(category_key: Optional[str] = Query(default=None)) -> Dict[str, Any]:
+def list_factors(
+    category_key: Optional[str] = Query(default=None),
+    _user: Dict[str, Any] = Depends(get_current_user),
+) -> Dict[str, Any]:
     seed = load_seed_data()
     cfg = load_estimation_config()
     factors = get_all_emission_factors()
@@ -253,6 +279,7 @@ def list_factors(category_key: Optional[str] = Query(default=None)) -> Dict[str,
 
     return {
         "source": source_info,
+        "electricity_factor": get_electricity_factor(),
         "carbon_split": get_carbon_split(),
         "category_averages": get_category_averages(),
         "total": len(factors),
@@ -261,7 +288,9 @@ def list_factors(category_key: Optional[str] = Query(default=None)) -> Dict[str,
 
 
 @router.post("/estimate")
-def estimate_item_carbon(req: EstimateRequest) -> Dict[str, Any]:
+def estimate_item_carbon(
+    req: EstimateRequest, _user: Dict[str, Any] = Depends(get_current_user)
+) -> Dict[str, Any]:
     factors = get_all_emission_factors()
     averages = get_category_averages()
     cfg = load_estimation_config()
@@ -295,7 +324,7 @@ def estimate_item_carbon(req: EstimateRequest) -> Dict[str, Any]:
         declared_unit = str(selected_factor.get("declared_unit") or "").strip().lower()
 
         if req.amount_ml_or_g and unit_to_base > 0:
-            if declared_unit in ("l", "公升"):
+            if "公升" in declared_unit or declared_unit in ("l", "(l)") or declared_unit.endswith("(l)"):
                 effective_units = (float(req.amount_ml_or_g) / 1000.0) * float(req.quantity)
             elif is_weight == 1:
                 effective_units = (float(req.amount_ml_or_g) / unit_to_base) * float(req.quantity)
@@ -326,8 +355,10 @@ def estimate_item_carbon(req: EstimateRequest) -> Dict[str, Any]:
     resolved_key = (
         req.category_key
         if req.category_key in averages
-        else (fallback_key if fallback_key in averages else next(iter(averages.keys())))
+        else (fallback_key if fallback_key in averages else "food")
     )
+    if resolved_key not in averages:
+        raise HTTPException(status_code=500, detail="尚未設定類別平均係數")
     cat_info = averages[resolved_key]
     avg_kg = float(cat_info.get("avg_kg_co2e") or cat_info.get("kg_co2e") or 0.0)
     total_kg_co2e = round(avg_kg * float(req.quantity), 4)

@@ -41,8 +41,8 @@
     {
       "factor_code": "MOENV-0044",
       "factor_name": "台灣自來水(2011)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
       "declared_unit": "立方公尺(m3)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -57,97 +57,59 @@
       "announce_year": "2013"
     },
     {
-      "factor_code": "MOENV-1102",
-      "factor_name": "牛皮紙",
-      "category_key": "food",
-      "category_label": "餐飲食物",
+      "factor_code": "MOENV-0055",
+      "factor_name": "抄紙(裱面紙板)",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "公斤(kg)",
       "unit_to_base_gram": 1000.0,
       "is_weight_unit": 1,
-      "kg_co2e": 1.22,
-      "direct_kg_co2e": 0.854,
-      "hidden_supply_kg_co2e": 0.366,
+      "kg_co2e": 1.164,
+      "direct_kg_co2e": 0.8148,
+      "hidden_supply_kg_co2e": 0.3492,
       "keywords": [
-        "牛皮紙"
+        "抄紙(裱面紙板)",
+        "抄紙",
+        "裱面紙板"
       ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
-      "announce_year": "2023"
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2013）",
+      "announce_year": "2013"
     },
     {
-      "factor_code": "MOENV-0068",
-      "factor_name": "自用大客車(柴油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延人公里(pkm)",
+      "factor_code": "MOENV-0056",
+      "factor_name": "電力碳足跡(2011)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.0606,
-      "direct_kg_co2e": 0.04242,
-      "hidden_supply_kg_co2e": 0.01818,
+      "kg_co2e": 0.698,
+      "direct_kg_co2e": 0.4886,
+      "hidden_supply_kg_co2e": 0.2094,
       "keywords": [
-        "自用大客車(柴油)",
-        "自用大客車",
-        "柴油"
+        "電力碳足跡(2011)",
+        "電力碳足跡"
       ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2013）",
+      "announce_year": "2013"
     },
     {
-      "factor_code": "MOENV-0069",
-      "factor_name": "自用小客車(汽油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延人公里(pkm)",
+      "factor_code": "MOENV-0057",
+      "factor_name": "電力排放係數(2011)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.115,
-      "direct_kg_co2e": 0.0805,
-      "hidden_supply_kg_co2e": 0.0345,
+      "kg_co2e": 0.536,
+      "direct_kg_co2e": 0.3752,
+      "hidden_supply_kg_co2e": 0.1608,
       "keywords": [
-        "自用小客車(汽油)",
-        "自用小客車",
-        "汽油"
+        "電力排放係數(2011)",
+        "電力排放係數"
       ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0070",
-      "factor_name": "營業小客車(汽油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延人公里(pkm)",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.133,
-      "direct_kg_co2e": 0.0931,
-      "hidden_supply_kg_co2e": 0.0399,
-      "keywords": [
-        "營業小客車(汽油)",
-        "營業小客車",
-        "汽油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0071",
-      "factor_name": "機器腳踏車(汽油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延人公里(pkm)",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.0951,
-      "direct_kg_co2e": 0.06657,
-      "hidden_supply_kg_co2e": 0.02853,
-      "keywords": [
-        "機器腳踏車(汽油)",
-        "機器腳踏車",
-        "汽油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2013）",
+      "announce_year": "2013"
     },
     {
       "factor_code": "MOENV-0072",
@@ -167,21 +129,19 @@
       "announce_year": "2014"
     },
     {
-      "factor_code": "MOENV-0073",
-      "factor_name": "營業大客車(市區公車及公路客運-柴油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延人公里(pkm)",
+      "factor_code": "MOENV-0077",
+      "factor_name": "電力碳足跡(2012)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.0944,
-      "direct_kg_co2e": 0.06608,
-      "hidden_supply_kg_co2e": 0.02832,
+      "kg_co2e": 0.69,
+      "direct_kg_co2e": 0.483,
+      "hidden_supply_kg_co2e": 0.207,
       "keywords": [
-        "營業大客車(市區公車及公路客運-柴油)",
-        "營業大客車",
-        "市區公車及公路客運",
-        "柴油"
+        "電力碳足跡(2012)",
+        "電力碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
       "announce_year": "2014"
@@ -189,8 +149,8 @@
     {
       "factor_code": "MOENV-0078",
       "factor_name": "臺北自來水(2013)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
       "declared_unit": "立方公尺(m3)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -205,134 +165,20 @@
       "announce_year": "2014"
     },
     {
-      "factor_code": "MOENV-0109",
-      "factor_name": "柴油(未燃燒，2012)",
+      "factor_code": "MOENV-0127",
+      "factor_name": "食用醋(酒粕醋)",
       "category_key": "food",
       "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
+      "declared_unit": "公斤(kg)",
       "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.74,
-      "direct_kg_co2e": 0.518,
-      "hidden_supply_kg_co2e": 0.222,
+      "is_weight_unit": 1,
+      "kg_co2e": 0.68,
+      "direct_kg_co2e": 0.476,
+      "hidden_supply_kg_co2e": 0.204,
       "keywords": [
-        "柴油(未燃燒，2012)",
-        "柴油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0110",
-      "factor_name": "柴油(於固定源使用，2012)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.42,
-      "direct_kg_co2e": 2.394,
-      "hidden_supply_kg_co2e": 1.026,
-      "keywords": [
-        "柴油(於固定源使用，2012)",
-        "柴油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0111",
-      "factor_name": "柴油(於移動源使用，2012)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.45,
-      "direct_kg_co2e": 2.415,
-      "hidden_supply_kg_co2e": 1.035,
-      "keywords": [
-        "柴油(於移動源使用，2012)",
-        "柴油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0112",
-      "factor_name": "車用汽油(未燃燒，2012)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.65,
-      "direct_kg_co2e": 0.455,
-      "hidden_supply_kg_co2e": 0.195,
-      "keywords": [
-        "車用汽油(未燃燒，2012)",
-        "車用汽油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0113",
-      "factor_name": "車用汽油(於固定源使用，2012)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.0,
-      "direct_kg_co2e": 2.1,
-      "hidden_supply_kg_co2e": 0.9,
-      "keywords": [
-        "車用汽油(於固定源使用，2012)",
-        "車用汽油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0114",
-      "factor_name": "車用汽油(於移動源使用，2012)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.1,
-      "direct_kg_co2e": 2.17,
-      "hidden_supply_kg_co2e": 0.93,
-      "keywords": [
-        "車用汽油(於移動源使用，2012)",
-        "車用汽油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0126",
-      "factor_name": "液化石油氣(於固定源使用，2012)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.09,
-      "direct_kg_co2e": 1.463,
-      "hidden_supply_kg_co2e": 0.627,
-      "keywords": [
-        "液化石油氣(於固定源使用，2012)",
-        "液化石油氣",
-        "於固定源使用"
+        "食用醋(酒粕醋)",
+        "食用醋",
+        "酒粕醋"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
       "announce_year": "2014"
@@ -355,158 +201,6 @@
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
       "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0129",
-      "factor_name": "營業遊覽車(柴油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延人公里(pkm)",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.0441,
-      "direct_kg_co2e": 0.03087,
-      "hidden_supply_kg_co2e": 0.01323,
-      "keywords": [
-        "營業遊覽車(柴油)",
-        "營業遊覽車",
-        "柴油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0130",
-      "factor_name": "自用大貨車(柴油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延噸公里(tkm)",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.2235,
-      "direct_kg_co2e": 0.15645,
-      "hidden_supply_kg_co2e": 0.06705,
-      "keywords": [
-        "自用大貨車(柴油)",
-        "自用大貨車",
-        "柴油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0131",
-      "factor_name": "自用小貨車(汽油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延噸公里(tkm)",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.7393,
-      "direct_kg_co2e": 0.51751,
-      "hidden_supply_kg_co2e": 0.22179,
-      "keywords": [
-        "自用小貨車(汽油)",
-        "自用小貨車",
-        "汽油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-0132",
-      "factor_name": "自用小貨車(柴油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延噸公里(tkm)",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.693,
-      "direct_kg_co2e": 0.4851,
-      "hidden_supply_kg_co2e": 0.2079,
-      "keywords": [
-        "自用小貨車(柴油)",
-        "自用小貨車",
-        "柴油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2014）",
-      "announce_year": "2014"
-    },
-    {
-      "factor_code": "MOENV-1060",
-      "factor_name": "營業小貨車(汽油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延噸公里(tkm)",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.683,
-      "direct_kg_co2e": 0.4781,
-      "hidden_supply_kg_co2e": 0.2049,
-      "keywords": [
-        "營業小貨車(汽油)",
-        "營業小貨車",
-        "汽油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1059",
-      "factor_name": "營業小貨車(柴油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延噸公里(tkm)",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.587,
-      "direct_kg_co2e": 0.4109,
-      "hidden_supply_kg_co2e": 0.1761,
-      "keywords": [
-        "營業小貨車(柴油)",
-        "營業小貨車",
-        "柴油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1058",
-      "factor_name": "營業大貨車(柴油)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延噸公里(tkm)",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.131,
-      "direct_kg_co2e": 0.0917,
-      "hidden_supply_kg_co2e": 0.0393,
-      "keywords": [
-        "營業大貨車(柴油)",
-        "營業大貨車",
-        "柴油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1017",
-      "factor_name": "特製液糖(20公噸)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公噸(mt)",
-      "unit_to_base_gram": 1000000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 23800.0,
-      "direct_kg_co2e": 16660.0,
-      "hidden_supply_kg_co2e": 7140.0,
-      "keywords": [
-        "特製液糖(20公噸)",
-        "特製液糖",
-        "公噸"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
     },
     {
       "factor_code": "MOENV-0146",
@@ -577,207 +271,19 @@
       "announce_year": "2014"
     },
     {
-      "factor_code": "MOENV-0158",
-      "factor_name": "柴油(未燃燒，2013)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-0156",
+      "factor_name": "電力碳足跡(2013)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.76,
-      "direct_kg_co2e": 0.532,
-      "hidden_supply_kg_co2e": 0.228,
+      "kg_co2e": 0.66,
+      "direct_kg_co2e": 0.462,
+      "hidden_supply_kg_co2e": 0.198,
       "keywords": [
-        "柴油(未燃燒，2013)",
-        "柴油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
-      "announce_year": "2015"
-    },
-    {
-      "factor_code": "MOENV-0159",
-      "factor_name": "柴油(於固定源使用，2013)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.46,
-      "direct_kg_co2e": 2.422,
-      "hidden_supply_kg_co2e": 1.038,
-      "keywords": [
-        "柴油(於固定源使用，2013)",
-        "柴油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
-      "announce_year": "2015"
-    },
-    {
-      "factor_code": "MOENV-0160",
-      "factor_name": "柴油(於移動源使用，2013)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.49,
-      "direct_kg_co2e": 2.443,
-      "hidden_supply_kg_co2e": 1.047,
-      "keywords": [
-        "柴油(於移動源使用，2013)",
-        "柴油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
-      "announce_year": "2015"
-    },
-    {
-      "factor_code": "MOENV-0161",
-      "factor_name": "車用汽油(未燃燒，2013)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.69,
-      "direct_kg_co2e": 0.483,
-      "hidden_supply_kg_co2e": 0.207,
-      "keywords": [
-        "車用汽油(未燃燒，2013)",
-        "車用汽油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
-      "announce_year": "2015"
-    },
-    {
-      "factor_code": "MOENV-0162",
-      "factor_name": "車用汽油(於固定源使用，2013)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.03,
-      "direct_kg_co2e": 2.121,
-      "hidden_supply_kg_co2e": 0.909,
-      "keywords": [
-        "車用汽油(於固定源使用，2013)",
-        "車用汽油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
-      "announce_year": "2015"
-    },
-    {
-      "factor_code": "MOENV-0163",
-      "factor_name": "車用汽油(於移動源使用，2013)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.12,
-      "direct_kg_co2e": 2.184,
-      "hidden_supply_kg_co2e": 0.936,
-      "keywords": [
-        "車用汽油(於移動源使用，2013)",
-        "車用汽油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
-      "announce_year": "2015"
-    },
-    {
-      "factor_code": "MOENV-0165",
-      "factor_name": "液化石油氣(於固定源使用，2013)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.34,
-      "direct_kg_co2e": 1.638,
-      "hidden_supply_kg_co2e": 0.702,
-      "keywords": [
-        "液化石油氣(於固定源使用，2013)",
-        "液化石油氣",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
-      "announce_year": "2015"
-    },
-    {
-      "factor_code": "MOENV-1152",
-      "factor_name": "氨水",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 1.12,
-      "direct_kg_co2e": 0.784,
-      "hidden_supply_kg_co2e": 0.336,
-      "keywords": [
-        "氨水"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-0230",
-      "factor_name": "硫代硫酸鈉(結晶、無水)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 4.99,
-      "direct_kg_co2e": 3.493,
-      "hidden_supply_kg_co2e": 1.497,
-      "keywords": [
-        "硫代硫酸鈉(結晶、無水)",
-        "硫代硫酸鈉",
-        "結晶",
-        "無水"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
-      "announce_year": "2015"
-    },
-    {
-      "factor_code": "MOENV-0625",
-      "factor_name": "芝麻油",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 1.4,
-      "direct_kg_co2e": 0.98,
-      "hidden_supply_kg_co2e": 0.42,
-      "keywords": [
-        "芝麻油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
-      "announce_year": "2017"
-    },
-    {
-      "factor_code": "MOENV-0241",
-      "factor_name": "醬油(高蛋白豆片釀造)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 849.88,
-      "direct_kg_co2e": 594.916,
-      "hidden_supply_kg_co2e": 254.964,
-      "keywords": [
-        "醬油(高蛋白豆片釀造)",
-        "醬油",
-        "高蛋白豆片釀造"
+        "電力碳足跡(2013)",
+        "電力碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
       "announce_year": "2015"
@@ -872,41 +378,39 @@
       "announce_year": "2019"
     },
     {
-      "factor_code": "MOENV-0248",
-      "factor_name": "插電感應式水龍頭(H-4100LR)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "factor_code": "MOENV-0258",
+      "factor_name": "不鏽鋼置物毛巾架(9322S，雙管)",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "公斤(kg)",
       "unit_to_base_gram": 1000.0,
       "is_weight_unit": 1,
-      "kg_co2e": 16.98,
-      "direct_kg_co2e": 11.886,
-      "hidden_supply_kg_co2e": 5.094,
+      "kg_co2e": 10.19,
+      "direct_kg_co2e": 7.133,
+      "hidden_supply_kg_co2e": 3.057,
       "keywords": [
-        "插電感應式水龍頭(H-4100LR)",
-        "插電感應式水龍頭",
-        "H",
-        "LR"
+        "不鏽鋼置物毛巾架(9322S，雙管)",
+        "不鏽鋼置物毛巾架",
+        "雙管"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
       "announce_year": "2015"
     },
     {
-      "factor_code": "MOENV-0249",
-      "factor_name": "電池感應式水龍頭(HB-4100LR)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "factor_code": "MOENV-0259",
+      "factor_name": "不鏽鋼置物毛巾架(9310S，單管)",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "公斤(kg)",
       "unit_to_base_gram": 1000.0,
       "is_weight_unit": 1,
-      "kg_co2e": 19.41,
-      "direct_kg_co2e": 13.587,
-      "hidden_supply_kg_co2e": 5.823,
+      "kg_co2e": 7.53,
+      "direct_kg_co2e": 5.271,
+      "hidden_supply_kg_co2e": 2.259,
       "keywords": [
-        "電池感應式水龍頭(HB-4100LR)",
-        "電池感應式水龍頭",
-        "HB",
-        "LR"
+        "不鏽鋼置物毛巾架(9310S，單管)",
+        "不鏽鋼置物毛巾架",
+        "單管"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
       "announce_year": "2015"
@@ -925,30 +429,7 @@
       "keywords": [
         "不鏽鋼衛生紙架(9307S，抽取式)",
         "不鏽鋼衛生紙架",
-        "S",
         "抽取式"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
-      "announce_year": "2015"
-    },
-    {
-      "factor_code": "MOENV-0306",
-      "factor_name": "再生料-廢冰箱-廢R11冷媒(活性碳冰水機法)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 6.38,
-      "direct_kg_co2e": 4.466,
-      "hidden_supply_kg_co2e": 1.914,
-      "keywords": [
-        "再生料-廢冰箱-廢R11冷媒(活性碳冰水機法)",
-        "再生料",
-        "廢冰箱",
-        "廢R",
-        "冷媒",
-        "活性碳冰水機法"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2015）",
       "announce_year": "2015"
@@ -971,171 +452,19 @@
       "announce_year": "2016"
     },
     {
-      "factor_code": "MOENV-0337",
-      "factor_name": "柴油(未燃燒，2014)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.75,
-      "direct_kg_co2e": 0.525,
-      "hidden_supply_kg_co2e": 0.225,
-      "keywords": [
-        "柴油(未燃燒，2014)",
-        "柴油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0338",
-      "factor_name": "柴油(於固定源使用，2014)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.45,
-      "direct_kg_co2e": 2.415,
-      "hidden_supply_kg_co2e": 1.035,
-      "keywords": [
-        "柴油(於固定源使用，2014)",
-        "柴油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0339",
-      "factor_name": "柴油(於移動源使用，2014)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.48,
-      "direct_kg_co2e": 2.436,
-      "hidden_supply_kg_co2e": 1.044,
-      "keywords": [
-        "柴油(於移動源使用，2014)",
-        "柴油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0340",
-      "factor_name": "車用汽油(未燃燒，2014)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.67,
-      "direct_kg_co2e": 0.469,
-      "hidden_supply_kg_co2e": 0.201,
-      "keywords": [
-        "車用汽油(未燃燒，2014)",
-        "車用汽油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0341",
-      "factor_name": "車用汽油(於固定源使用，2014)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.02,
-      "direct_kg_co2e": 2.114,
-      "hidden_supply_kg_co2e": 0.906,
-      "keywords": [
-        "車用汽油(於固定源使用，2014)",
-        "車用汽油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0342",
-      "factor_name": "車用汽油(於移動源使用，2014)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.1,
-      "direct_kg_co2e": 2.17,
-      "hidden_supply_kg_co2e": 0.93,
-      "keywords": [
-        "車用汽油(於移動源使用，2014)",
-        "車用汽油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0344",
-      "factor_name": "液化石油氣(於固定源使用，2014)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.26,
-      "direct_kg_co2e": 1.582,
-      "hidden_supply_kg_co2e": 0.678,
-      "keywords": [
-        "液化石油氣(於固定源使用，2014)",
-        "液化石油氣",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0345",
-      "factor_name": "煤油使用(2014)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.02,
-      "direct_kg_co2e": 2.114,
-      "hidden_supply_kg_co2e": 0.906,
-      "keywords": [
-        "煤油使用(2014)",
-        "煤油使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0363",
-      "factor_name": "國內海運貨物運輸服務(柴油動力)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延噸公里(tkm)",
+      "factor_code": "MOENV-0335",
+      "factor_name": "電力碳足跡(2014)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.0334,
-      "direct_kg_co2e": 0.02338,
-      "hidden_supply_kg_co2e": 0.01002,
+      "kg_co2e": 0.65,
+      "direct_kg_co2e": 0.455,
+      "hidden_supply_kg_co2e": 0.195,
       "keywords": [
-        "國內海運貨物運輸服務(柴油動力)",
-        "國內海運貨物運輸服務",
-        "柴油動力"
+        "電力碳足跡(2014)",
+        "電力碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
       "announce_year": "2016"
@@ -1175,6 +504,25 @@
       "announce_year": "2016"
     },
     {
+      "factor_code": "MOENV-0380",
+      "factor_name": "筆記型電腦包裝紙箱(三層一浪)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "公克(g)",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 1,
+      "kg_co2e": 0.00205,
+      "direct_kg_co2e": 0.001435,
+      "hidden_supply_kg_co2e": 0.000615,
+      "keywords": [
+        "筆記型電腦包裝紙箱(三層一浪)",
+        "筆記型電腦包裝紙箱",
+        "三層一浪"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
       "factor_code": "MOENV-0386",
       "factor_name": "大豆沙拉油 (0.6 L)",
       "category_key": "food",
@@ -1187,8 +535,7 @@
       "hidden_supply_kg_co2e": 0.2685,
       "keywords": [
         "大豆沙拉油 (0.6 L)",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
       "announce_year": "2016"
@@ -1206,8 +553,7 @@
       "hidden_supply_kg_co2e": 0.921,
       "keywords": [
         "大豆沙拉油 (2 L)",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
       "announce_year": "2016"
@@ -1225,8 +571,7 @@
       "hidden_supply_kg_co2e": 1.161,
       "keywords": [
         "大豆沙拉油 (2.6 L)",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
       "announce_year": "2016"
@@ -1244,8 +589,7 @@
       "hidden_supply_kg_co2e": 1.335,
       "keywords": [
         "大豆沙拉油 (3 L)",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
       "announce_year": "2016"
@@ -1263,8 +607,7 @@
       "hidden_supply_kg_co2e": 8.31,
       "keywords": [
         "大豆沙拉油 (18 L)",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
       "announce_year": "2016"
@@ -1282,84 +625,7 @@
       "hidden_supply_kg_co2e": 9.12,
       "keywords": [
         "大豆沙拉油 (18 kg)",
-        "大豆沙拉油",
-        "kg"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0392",
-      "factor_name": "烤酥油 (2 L)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "瓶",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.07,
-      "direct_kg_co2e": 2.149,
-      "hidden_supply_kg_co2e": 0.921,
-      "keywords": [
-        "烤酥油 (2 L)",
-        "烤酥油",
-        "L"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0393",
-      "factor_name": "烤酥油 (3 L)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "瓶",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 4.42,
-      "direct_kg_co2e": 3.094,
-      "hidden_supply_kg_co2e": 1.326,
-      "keywords": [
-        "烤酥油 (3 L)",
-        "烤酥油",
-        "L"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0394",
-      "factor_name": "烤酥油 (18 L)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "桶",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 27.5,
-      "direct_kg_co2e": 19.25,
-      "hidden_supply_kg_co2e": 8.25,
-      "keywords": [
-        "烤酥油 (18 L)",
-        "烤酥油",
-        "L"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
-    },
-    {
-      "factor_code": "MOENV-0395",
-      "factor_name": "烤酥油 (18 kg)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "桶",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 30.5,
-      "direct_kg_co2e": 21.35,
-      "hidden_supply_kg_co2e": 9.15,
-      "keywords": [
-        "烤酥油 (18 kg)",
-        "烤酥油",
-        "kg"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
       "announce_year": "2016"
@@ -1378,7 +644,6 @@
       "keywords": [
         "豆漿(450ml，鋁箔包裝)",
         "豆漿",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
@@ -1398,7 +663,6 @@
       "keywords": [
         "奶茶(250ml，鋁箔包裝)",
         "奶茶",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
@@ -1418,7 +682,6 @@
       "keywords": [
         "奶茶(300ml，鋁箔包裝)",
         "奶茶",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
@@ -1438,7 +701,6 @@
       "keywords": [
         "奶茶(375ml，鋁箔包裝)",
         "奶茶",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
@@ -1458,7 +720,6 @@
       "keywords": [
         "紅茶(250ml，鋁箔包裝)",
         "紅茶",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
@@ -1478,7 +739,6 @@
       "keywords": [
         "紅茶(300ml，鋁箔包裝)",
         "紅茶",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
@@ -1498,7 +758,6 @@
       "keywords": [
         "紅茶(375ml，鋁箔包裝)",
         "紅茶",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
@@ -1518,7 +777,6 @@
       "keywords": [
         "綠茶(250ml，鋁箔包裝)",
         "綠茶",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
@@ -1538,7 +796,6 @@
       "keywords": [
         "綠茶(300ml，鋁箔包裝)",
         "綠茶",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
@@ -1562,10 +819,209 @@
       "announce_year": "2016"
     },
     {
-      "factor_code": "MOENV-1179",
-      "factor_name": "沐浴乳",
+      "factor_code": "MOENV-0425",
+      "factor_name": "經典台灣啤酒 (330 ml，收縮膜6罐裝)",
       "category_key": "beverage",
       "category_label": "樂活飲品",
+      "declared_unit": "罐",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 0.21,
+      "direct_kg_co2e": 0.147,
+      "hidden_supply_kg_co2e": 0.063,
+      "keywords": [
+        "經典台灣啤酒 (330 ml，收縮膜6罐裝)",
+        "經典台灣啤酒",
+        "收縮膜",
+        "罐裝"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
+      "factor_code": "MOENV-0426",
+      "factor_name": "經典台灣啤酒(330 ml，收縮膜6罐裝)",
+      "category_key": "beverage",
+      "category_label": "樂活飲品",
+      "declared_unit": "組",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 1.29,
+      "direct_kg_co2e": 0.903,
+      "hidden_supply_kg_co2e": 0.387,
+      "keywords": [
+        "經典台灣啤酒(330 ml，收縮膜6罐裝)",
+        "經典台灣啤酒",
+        "收縮膜",
+        "罐裝"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
+      "factor_code": "MOENV-0428",
+      "factor_name": "經典台灣啤酒(330 ml，紙箱24罐裝)",
+      "category_key": "beverage",
+      "category_label": "樂活飲品",
+      "declared_unit": "箱",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 5.14,
+      "direct_kg_co2e": 3.598,
+      "hidden_supply_kg_co2e": 1.542,
+      "keywords": [
+        "經典台灣啤酒(330 ml，紙箱24罐裝)",
+        "經典台灣啤酒",
+        "紙箱",
+        "罐裝"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
+      "factor_code": "MOENV-0430",
+      "factor_name": "經典台灣啤酒(500 ml，紙箱24罐裝)",
+      "category_key": "beverage",
+      "category_label": "樂活飲品",
+      "declared_unit": "箱",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 7.64,
+      "direct_kg_co2e": 5.348,
+      "hidden_supply_kg_co2e": 2.292,
+      "keywords": [
+        "經典台灣啤酒(500 ml，紙箱24罐裝)",
+        "經典台灣啤酒",
+        "紙箱",
+        "罐裝"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
+      "factor_code": "MOENV-0431",
+      "factor_name": "經典台灣啤酒(600 ml，玻璃瓶裝)",
+      "category_key": "beverage",
+      "category_label": "樂活飲品",
+      "declared_unit": "瓶",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 0.33,
+      "direct_kg_co2e": 0.231,
+      "hidden_supply_kg_co2e": 0.099,
+      "keywords": [
+        "經典台灣啤酒(600 ml，玻璃瓶裝)",
+        "經典台灣啤酒",
+        "玻璃瓶裝"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
+      "factor_code": "MOENV-0433",
+      "factor_name": "金牌台灣啤酒(330 ml，收縮膜6罐裝)",
+      "category_key": "beverage",
+      "category_label": "樂活飲品",
+      "declared_unit": "組",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 1.33,
+      "direct_kg_co2e": 0.931,
+      "hidden_supply_kg_co2e": 0.399,
+      "keywords": [
+        "金牌台灣啤酒(330 ml，收縮膜6罐裝)",
+        "金牌台灣啤酒",
+        "收縮膜",
+        "罐裝"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
+      "factor_code": "MOENV-0435",
+      "factor_name": "金牌台灣啤酒(330 ml，紙箱24罐裝)",
+      "category_key": "beverage",
+      "category_label": "樂活飲品",
+      "declared_unit": "箱",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 5.3,
+      "direct_kg_co2e": 3.71,
+      "hidden_supply_kg_co2e": 1.59,
+      "keywords": [
+        "金牌台灣啤酒(330 ml，紙箱24罐裝)",
+        "金牌台灣啤酒",
+        "紙箱",
+        "罐裝"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
+      "factor_code": "MOENV-0436",
+      "factor_name": "金牌台灣啤酒(500 ml，紙箱24罐裝)",
+      "category_key": "beverage",
+      "category_label": "樂活飲品",
+      "declared_unit": "罐",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 0.33,
+      "direct_kg_co2e": 0.231,
+      "hidden_supply_kg_co2e": 0.099,
+      "keywords": [
+        "金牌台灣啤酒(500 ml，紙箱24罐裝)",
+        "金牌台灣啤酒",
+        "紙箱",
+        "罐裝"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
+      "factor_code": "MOENV-0437",
+      "factor_name": "金牌台灣啤酒(500 ml ，紙箱24罐裝)",
+      "category_key": "beverage",
+      "category_label": "樂活飲品",
+      "declared_unit": "箱",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 7.88,
+      "direct_kg_co2e": 5.516,
+      "hidden_supply_kg_co2e": 2.364,
+      "keywords": [
+        "金牌台灣啤酒(500 ml ，紙箱24罐裝)",
+        "金牌台灣啤酒",
+        "紙箱",
+        "罐裝"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
+      "factor_code": "MOENV-0439",
+      "factor_name": "金牌台灣啤酒(600 ml，紙箱12瓶裝)",
+      "category_key": "beverage",
+      "category_label": "樂活飲品",
+      "declared_unit": "箱",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 9.48,
+      "direct_kg_co2e": 6.636,
+      "hidden_supply_kg_co2e": 2.844,
+      "keywords": [
+        "金牌台灣啤酒(600 ml，紙箱12瓶裝)",
+        "金牌台灣啤酒",
+        "紙箱",
+        "瓶裝"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
+      "announce_year": "2016"
+    },
+    {
+      "factor_code": "MOENV-1179",
+      "factor_name": "沐浴乳",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "毫升(ml)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -1581,8 +1037,8 @@
     {
       "factor_code": "MOENV-0442",
       "factor_name": "沐浴乳(15ml，鋁箔包裝)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "包",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -1592,7 +1048,6 @@
       "keywords": [
         "沐浴乳(15ml，鋁箔包裝)",
         "沐浴乳",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
@@ -1601,8 +1056,8 @@
     {
       "factor_code": "MOENV-0443",
       "factor_name": "沐浴乳(30ml，軟管包裝)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "罐",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -1612,7 +1067,6 @@
       "keywords": [
         "沐浴乳(30ml，軟管包裝)",
         "沐浴乳",
-        "ml",
         "軟管包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
@@ -1621,8 +1075,8 @@
     {
       "factor_code": "MOENV-0444",
       "factor_name": "沐浴乳(30ml，瓶裝包裝)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "罐",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -1632,252 +1086,93 @@
       "keywords": [
         "沐浴乳(30ml，瓶裝包裝)",
         "沐浴乳",
-        "ml",
         "瓶裝包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
       "announce_year": "2016"
     },
     {
-      "factor_code": "MOENV-0467",
-      "factor_name": "清麻油(300 ml)",
+      "factor_code": "MOENV-0462",
+      "factor_name": "微藻素火腿",
       "category_key": "food",
       "category_label": "餐飲食物",
-      "declared_unit": "瓶",
+      "declared_unit": "條",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 1.38,
-      "direct_kg_co2e": 0.966,
-      "hidden_supply_kg_co2e": 0.414,
+      "kg_co2e": 2.49,
+      "direct_kg_co2e": 1.743,
+      "hidden_supply_kg_co2e": 0.747,
       "keywords": [
-        "清麻油(300 ml)",
-        "清麻油",
-        "ml"
+        "微藻素火腿"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
       "announce_year": "2016"
     },
     {
-      "factor_code": "MOENV-0468",
-      "factor_name": "清麻油(500 ml)",
+      "factor_code": "MOENV-0870",
+      "factor_name": "猴頭菇素火腿",
       "category_key": "food",
       "category_label": "餐飲食物",
-      "declared_unit": "瓶",
+      "declared_unit": "條",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 2.54,
-      "direct_kg_co2e": 1.778,
-      "hidden_supply_kg_co2e": 0.762,
+      "kg_co2e": 2.0,
+      "direct_kg_co2e": 1.4,
+      "hidden_supply_kg_co2e": 0.6,
       "keywords": [
-        "清麻油(500 ml)",
-        "清麻油",
-        "ml"
+        "猴頭菇素火腿"
       ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
+      "announce_year": "2019"
     },
     {
-      "factor_code": "MOENV-0469",
-      "factor_name": "黑麻油(300 ml)",
+      "factor_code": "MOENV-0869",
+      "factor_name": "煙燻素火腿",
       "category_key": "food",
       "category_label": "餐飲食物",
-      "declared_unit": "瓶",
+      "declared_unit": "條",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 1.38,
-      "direct_kg_co2e": 0.966,
-      "hidden_supply_kg_co2e": 0.414,
+      "kg_co2e": 1.9,
+      "direct_kg_co2e": 1.33,
+      "hidden_supply_kg_co2e": 0.57,
       "keywords": [
-        "黑麻油(300 ml)",
-        "黑麻油",
-        "ml"
+        "煙燻素火腿"
       ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
+      "announce_year": "2019"
     },
     {
-      "factor_code": "MOENV-0470",
-      "factor_name": "黑麻油(500 ml)",
+      "factor_code": "MOENV-0871",
+      "factor_name": "素火腿",
       "category_key": "food",
       "category_label": "餐飲食物",
-      "declared_unit": "瓶",
+      "declared_unit": "條",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 2.53,
-      "direct_kg_co2e": 1.771,
-      "hidden_supply_kg_co2e": 0.759,
+      "kg_co2e": 1.8,
+      "direct_kg_co2e": 1.26,
+      "hidden_supply_kg_co2e": 0.54,
       "keywords": [
-        "黑麻油(500 ml)",
-        "黑麻油",
-        "ml"
+        "素火腿"
       ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2016）",
-      "announce_year": "2016"
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
+      "announce_year": "2019"
     },
     {
-      "factor_code": "MOENV-0473",
-      "factor_name": "柴油(未燃燒，2015)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-0471",
+      "factor_name": "電力碳足跡(2015)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.752,
-      "direct_kg_co2e": 0.5264,
-      "hidden_supply_kg_co2e": 0.2256,
+      "kg_co2e": 0.654,
+      "direct_kg_co2e": 0.4578,
+      "hidden_supply_kg_co2e": 0.1962,
       "keywords": [
-        "柴油(未燃燒，2015)",
-        "柴油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
-      "announce_year": "2017"
-    },
-    {
-      "factor_code": "MOENV-0474",
-      "factor_name": "柴油(於固定源使用，2015)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.45,
-      "direct_kg_co2e": 2.415,
-      "hidden_supply_kg_co2e": 1.035,
-      "keywords": [
-        "柴油(於固定源使用，2015)",
-        "柴油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
-      "announce_year": "2017"
-    },
-    {
-      "factor_code": "MOENV-0475",
-      "factor_name": "柴油(於移動源使用，2015)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.48,
-      "direct_kg_co2e": 2.436,
-      "hidden_supply_kg_co2e": 1.044,
-      "keywords": [
-        "柴油(於移動源使用，2015)",
-        "柴油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
-      "announce_year": "2017"
-    },
-    {
-      "factor_code": "MOENV-0480",
-      "factor_name": "車用汽油(未燃燒，2015)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.671,
-      "direct_kg_co2e": 0.4697,
-      "hidden_supply_kg_co2e": 0.2013,
-      "keywords": [
-        "車用汽油(未燃燒，2015)",
-        "車用汽油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
-      "announce_year": "2017"
-    },
-    {
-      "factor_code": "MOENV-0485",
-      "factor_name": "車用汽油(於固定源使用，2015)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.02,
-      "direct_kg_co2e": 2.114,
-      "hidden_supply_kg_co2e": 0.906,
-      "keywords": [
-        "車用汽油(於固定源使用，2015)",
-        "車用汽油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
-      "announce_year": "2017"
-    },
-    {
-      "factor_code": "MOENV-0490",
-      "factor_name": "車用汽油(於移動源使用，2015)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.1,
-      "direct_kg_co2e": 2.17,
-      "hidden_supply_kg_co2e": 0.93,
-      "keywords": [
-        "車用汽油(於移動源使用，2015)",
-        "車用汽油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
-      "announce_year": "2017"
-    },
-    {
-      "factor_code": "MOENV-0495",
-      "factor_name": "液化石油氣(於固定源使用，2015)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.26,
-      "direct_kg_co2e": 1.582,
-      "hidden_supply_kg_co2e": 0.678,
-      "keywords": [
-        "液化石油氣(於固定源使用，2015)",
-        "液化石油氣",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
-      "announce_year": "2017"
-    },
-    {
-      "factor_code": "MOENV-0499",
-      "factor_name": "煤油使用(2015)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.02,
-      "direct_kg_co2e": 2.114,
-      "hidden_supply_kg_co2e": 0.906,
-      "keywords": [
-        "煤油使用(2015)",
-        "煤油使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
-      "announce_year": "2017"
-    },
-    {
-      "factor_code": "MOENV-0510",
-      "factor_name": "葵花油",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 5.78,
-      "direct_kg_co2e": 4.046,
-      "hidden_supply_kg_co2e": 1.734,
-      "keywords": [
-        "葵花油"
+        "電力碳足跡(2015)",
+        "電力碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -1917,35 +1212,20 @@
       "announce_year": "2017"
     },
     {
-      "factor_code": "MOENV-0524",
-      "factor_name": "水梨",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 1.79,
-      "direct_kg_co2e": 1.253,
-      "hidden_supply_kg_co2e": 0.537,
-      "keywords": [
-        "水梨"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
-      "announce_year": "2017"
-    },
-    {
-      "factor_code": "MOENV-0528",
-      "factor_name": "未漂白牛皮紙袋和麻袋用紙",
+      "factor_code": "MOENV-0527",
+      "factor_name": "精鹽(食用鹽)",
       "category_key": "food",
       "category_label": "餐飲食物",
       "declared_unit": "公斤(kg)",
       "unit_to_base_gram": 1000.0,
       "is_weight_unit": 1,
-      "kg_co2e": 1.24,
-      "direct_kg_co2e": 0.868,
-      "hidden_supply_kg_co2e": 0.372,
+      "kg_co2e": 0.17,
+      "direct_kg_co2e": 0.119,
+      "hidden_supply_kg_co2e": 0.051,
       "keywords": [
-        "未漂白牛皮紙袋和麻袋用紙"
+        "精鹽(食用鹽)",
+        "精鹽",
+        "食用鹽"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -1953,8 +1233,8 @@
     {
       "factor_code": "MOENV-0571",
       "factor_name": "素沙茶醬",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "公斤(kg)",
       "unit_to_base_gram": 1000.0,
       "is_weight_unit": 1,
@@ -1980,6 +1260,24 @@
       "hidden_supply_kg_co2e": 1.146,
       "keywords": [
         "鰹魚柴魚花"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
+      "announce_year": "2017"
+    },
+    {
+      "factor_code": "MOENV-0574",
+      "factor_name": "AB楞紙箱(3層2浪)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "平方公尺(m2)",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 1.19,
+      "direct_kg_co2e": 0.833,
+      "hidden_supply_kg_co2e": 0.357,
+      "keywords": [
+        "AB楞紙箱(3層2浪)",
+        "AB楞紙箱"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -2078,8 +1376,8 @@
     {
       "factor_code": "MOENV-0609",
       "factor_name": "咖啡菇",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2095,8 +1393,8 @@
     {
       "factor_code": "MOENV-0610",
       "factor_name": "咖啡菇(斤耳)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2114,8 +1412,8 @@
     {
       "factor_code": "MOENV-0612",
       "factor_name": "咖啡菇(冬雪菇)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2133,8 +1431,8 @@
     {
       "factor_code": "MOENV-0613",
       "factor_name": "咖啡菇(杏鮑菇)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2152,8 +1450,8 @@
     {
       "factor_code": "MOENV-0614",
       "factor_name": "咖啡菇(秀珍菇)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2171,8 +1469,8 @@
     {
       "factor_code": "MOENV-0615",
       "factor_name": "咖啡菇(柳松菇)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2190,8 +1488,8 @@
     {
       "factor_code": "MOENV-0616",
       "factor_name": "咖啡菇(珊瑚菇)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2209,8 +1507,8 @@
     {
       "factor_code": "MOENV-0617",
       "factor_name": "咖啡菇(夏雪菇)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2228,8 +1526,8 @@
     {
       "factor_code": "MOENV-0618",
       "factor_name": "咖啡菇(猴頭菇)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2247,8 +1545,8 @@
     {
       "factor_code": "MOENV-0619",
       "factor_name": "咖啡菇(黑木耳)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2266,8 +1564,8 @@
     {
       "factor_code": "MOENV-0620",
       "factor_name": "咖啡菇(豬肚菇)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2285,8 +1583,8 @@
     {
       "factor_code": "MOENV-0621",
       "factor_name": "咖啡菇(鮑魚菇)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "盒",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2353,6 +1651,23 @@
       "announce_year": "2017"
     },
     {
+      "factor_code": "MOENV-0625",
+      "factor_name": "芝麻油",
+      "category_key": "food",
+      "category_label": "餐飲食物",
+      "declared_unit": "公斤(kg)",
+      "unit_to_base_gram": 1000.0,
+      "is_weight_unit": 1,
+      "kg_co2e": 1.4,
+      "direct_kg_co2e": 0.98,
+      "hidden_supply_kg_co2e": 0.42,
+      "keywords": [
+        "芝麻油"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
+      "announce_year": "2017"
+    },
+    {
       "factor_code": "MOENV-0626",
       "factor_name": "芝麻油(543 ml)",
       "category_key": "food",
@@ -2365,8 +1680,7 @@
       "hidden_supply_kg_co2e": 0.366,
       "keywords": [
         "芝麻油(543 ml)",
-        "芝麻油",
-        "ml"
+        "芝麻油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -2384,8 +1698,7 @@
       "hidden_supply_kg_co2e": 0.186,
       "keywords": [
         "芝麻油(217ml)",
-        "芝麻油",
-        "ml"
+        "芝麻油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -2404,8 +1717,7 @@
       "keywords": [
         "可樂(寶特瓶裝，600ml)",
         "可樂",
-        "寶特瓶裝",
-        "ml"
+        "寶特瓶裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -2424,8 +1736,7 @@
       "keywords": [
         "可樂(寶特瓶裝，2L)",
         "可樂",
-        "寶特瓶裝",
-        "L"
+        "寶特瓶裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -2529,8 +1840,7 @@
       "keywords": [
         "芋香米(台梗4號)",
         "芋香米",
-        "台梗",
-        "號"
+        "台梗"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -2549,8 +1859,7 @@
       "keywords": [
         "山穀米(台梗4號)",
         "山穀米",
-        "台梗",
-        "號"
+        "台梗"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -2605,8 +1914,7 @@
       "hidden_supply_kg_co2e": 0.12,
       "keywords": [
         "抽取式衛生紙(110抽)",
-        "抽取式衛生紙",
-        "抽"
+        "抽取式衛生紙"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -2624,6 +1932,23 @@
       "hidden_supply_kg_co2e": 0.0837,
       "keywords": [
         "環保抽取式衛生紙"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
+      "announce_year": "2020"
+    },
+    {
+      "factor_code": "MOENV-0954",
+      "factor_name": "環保抽取式擦手紙巾",
+      "category_key": "living",
+      "category_label": "生活民生",
+      "declared_unit": "包",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 0.739,
+      "direct_kg_co2e": 0.5173,
+      "hidden_supply_kg_co2e": 0.2217,
+      "keywords": [
+        "環保抽取式擦手紙巾"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
       "announce_year": "2020"
@@ -2774,8 +2099,7 @@
       "keywords": [
         "豬肋排(帶骨50％)",
         "豬肋排",
-        "帶骨",
-        "％"
+        "帶骨"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -2794,8 +2118,7 @@
       "keywords": [
         "豬肋排(骨頭100％)",
         "豬肋排",
-        "骨頭",
-        "％"
+        "骨頭"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2017）",
       "announce_year": "2017"
@@ -2820,8 +2143,8 @@
     {
       "factor_code": "MOENV-0669",
       "factor_name": "擂茶",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "包",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2837,8 +2160,8 @@
     {
       "factor_code": "MOENV-0671",
       "factor_name": "綠茶擂茶",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "包",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2854,8 +2177,8 @@
     {
       "factor_code": "MOENV-0673",
       "factor_name": "蛋白質護髮霜",
-      "category_key": "food",
-      "category_label": "餐飲食物",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "瓶",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -2869,207 +2192,19 @@
       "announce_year": "2017"
     },
     {
-      "factor_code": "MOENV-0683",
-      "factor_name": "柴油(未燃燒，2016)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-0682",
+      "factor_name": "電力碳足跡(2016)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.735,
-      "direct_kg_co2e": 0.5145,
-      "hidden_supply_kg_co2e": 0.2205,
+      "kg_co2e": 0.66,
+      "direct_kg_co2e": 0.462,
+      "hidden_supply_kg_co2e": 0.198,
       "keywords": [
-        "柴油(未燃燒，2016)",
-        "柴油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0684",
-      "factor_name": "柴油(於固定源使用，2016)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.35,
-      "direct_kg_co2e": 2.345,
-      "hidden_supply_kg_co2e": 1.005,
-      "keywords": [
-        "柴油(於固定源使用，2016)",
-        "柴油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0689",
-      "factor_name": "柴油(於公路運輸移動源使用，2016)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.38,
-      "direct_kg_co2e": 2.366,
-      "hidden_supply_kg_co2e": 1.014,
-      "keywords": [
-        "柴油(於公路運輸移動源使用，2016)",
-        "柴油",
-        "於公路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0693",
-      "factor_name": "車用汽油(未燃燒，2016)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.656,
-      "direct_kg_co2e": 0.4592,
-      "hidden_supply_kg_co2e": 0.1968,
-      "keywords": [
-        "車用汽油(未燃燒，2016)",
-        "車用汽油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0698",
-      "factor_name": "車用汽油(於固定源使用，2016)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.93,
-      "direct_kg_co2e": 2.051,
-      "hidden_supply_kg_co2e": 0.879,
-      "keywords": [
-        "車用汽油(於固定源使用，2016)",
-        "車用汽油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0703",
-      "factor_name": "車用汽油(於移動源使用，2016)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.01,
-      "direct_kg_co2e": 2.107,
-      "hidden_supply_kg_co2e": 0.903,
-      "keywords": [
-        "車用汽油(於移動源使用，2016)",
-        "車用汽油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0704",
-      "factor_name": "煤油使用(2016)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.98,
-      "direct_kg_co2e": 2.086,
-      "hidden_supply_kg_co2e": 0.894,
-      "keywords": [
-        "煤油使用(2016)",
-        "煤油使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0706",
-      "factor_name": "液化石油氣(於固定源使用，2016)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.24,
-      "direct_kg_co2e": 1.568,
-      "hidden_supply_kg_co2e": 0.672,
-      "keywords": [
-        "液化石油氣(於固定源使用，2016)",
-        "液化石油氣",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0711",
-      "factor_name": "生牛皮(含養牛階段)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 4.86,
-      "direct_kg_co2e": 3.402,
-      "hidden_supply_kg_co2e": 1.458,
-      "keywords": [
-        "生牛皮(含養牛階段)",
-        "生牛皮",
-        "含養牛階段"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0712",
-      "factor_name": "生牛皮(不含養牛階段)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 0.27,
-      "direct_kg_co2e": 0.189,
-      "hidden_supply_kg_co2e": 0.081,
-      "keywords": [
-        "生牛皮(不含養牛階段)",
-        "生牛皮",
-        "不含養牛階段"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0713",
-      "factor_name": "水楊酸",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 2.37,
-      "direct_kg_co2e": 1.659,
-      "hidden_supply_kg_co2e": 0.711,
-      "keywords": [
-        "水楊酸"
+        "電力碳足跡(2016)",
+        "電力碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
       "announce_year": "2018"
@@ -3092,40 +2227,6 @@
       "announce_year": "2018"
     },
     {
-      "factor_code": "MOENV-0720",
-      "factor_name": "精緻牛油",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 0.694,
-      "direct_kg_co2e": 0.4858,
-      "hidden_supply_kg_co2e": 0.2082,
-      "keywords": [
-        "精緻牛油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0721",
-      "factor_name": "花生油",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 1.95,
-      "direct_kg_co2e": 1.365,
-      "hidden_supply_kg_co2e": 0.585,
-      "keywords": [
-        "花生油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
       "factor_code": "MOENV-0722",
       "factor_name": "優酪乳",
       "category_key": "beverage",
@@ -3138,23 +2239,6 @@
       "hidden_supply_kg_co2e": 0.585,
       "keywords": [
         "優酪乳"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0733",
-      "factor_name": "以柴油動力垃圾車清除運輸一般廢棄物",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "延噸公里(tkm)",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 1.31,
-      "direct_kg_co2e": 0.917,
-      "hidden_supply_kg_co2e": 0.393,
-      "keywords": [
-        "以柴油動力垃圾車清除運輸一般廢棄物"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
       "announce_year": "2018"
@@ -3177,25 +2261,6 @@
       "announce_year": "2018"
     },
     {
-      "factor_code": "MOENV-0745",
-      "factor_name": "柴油（於鐵路運輸與非道路運輸移動源使用，2016）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.61,
-      "direct_kg_co2e": 2.527,
-      "hidden_supply_kg_co2e": 1.083,
-      "keywords": [
-        "柴油（於鐵路運輸與非道路運輸移動源使用，2016）",
-        "柴油",
-        "於鐵路運輸與非道路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
       "factor_code": "MOENV-0746",
       "factor_name": "綠茶（250ml，鋁箔包裝）",
       "category_key": "beverage",
@@ -3209,7 +2274,6 @@
       "keywords": [
         "綠茶（250ml，鋁箔包裝）",
         "綠茶",
-        "ml",
         "鋁箔包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
@@ -3229,46 +2293,7 @@
       "keywords": [
         "綠茶（300ml，鋁箔包裝）",
         "綠茶",
-        "ml",
         "鋁箔包裝"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0750",
-      "factor_name": "柴油（於水路運輸移動源使用，2016）",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.37,
-      "direct_kg_co2e": 2.359,
-      "hidden_supply_kg_co2e": 1.011,
-      "keywords": [
-        "柴油（於水路運輸移動源使用，2016）",
-        "柴油",
-        "於水路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0757",
-      "factor_name": "柴油（於捕撈移動源使用，2016）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.36,
-      "direct_kg_co2e": 2.352,
-      "hidden_supply_kg_co2e": 1.008,
-      "keywords": [
-        "柴油（於捕撈移動源使用，2016）",
-        "柴油",
-        "於捕撈移動源使用"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
       "announce_year": "2018"
@@ -3287,7 +2312,6 @@
       "keywords": [
         "瓶裝水（600ml，PET包裝）",
         "瓶裝水",
-        "ml",
         "PET包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
@@ -3307,7 +2331,6 @@
       "keywords": [
         "瓶裝水(1500ml，PET包裝)",
         "瓶裝水",
-        "ml",
         "PET包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
@@ -3327,7 +2350,6 @@
       "keywords": [
         "瓶裝水(2000ml，PET包裝)",
         "瓶裝水",
-        "ml",
         "PET包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
@@ -3336,8 +2358,8 @@
     {
       "factor_code": "MOENV-0772",
       "factor_name": "綠茶洗髮精（1000ml）",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "瓶",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -3346,8 +2368,7 @@
       "hidden_supply_kg_co2e": 8.1,
       "keywords": [
         "綠茶洗髮精（1000ml）",
-        "綠茶洗髮精",
-        "ml"
+        "綠茶洗髮精"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
       "announce_year": "2018"
@@ -3365,8 +2386,7 @@
       "hidden_supply_kg_co2e": 9.0,
       "keywords": [
         "橄欖洗髮精（1000ml）",
-        "橄欖洗髮精",
-        "ml"
+        "橄欖洗髮精"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
       "announce_year": "2018"
@@ -3384,8 +2404,7 @@
       "hidden_supply_kg_co2e": 6.3,
       "keywords": [
         "洗髮精（1000ml）",
-        "洗髮精",
-        "ml"
+        "洗髮精"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
@@ -3403,8 +2422,7 @@
       "hidden_supply_kg_co2e": 0.6,
       "keywords": [
         "洗碗精（1000ml）",
-        "洗碗精",
-        "ml"
+        "洗碗精"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
       "announce_year": "2018"
@@ -3429,329 +2447,36 @@
       "announce_year": "2018"
     },
     {
-      "factor_code": "MOENV-0784",
-      "factor_name": "柴油（未燃燒，韓國，2000）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
+      "factor_code": "MOENV-0795",
+      "factor_name": "電力碳足跡(2017)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 0.694,
+      "direct_kg_co2e": 0.4858,
+      "hidden_supply_kg_co2e": 0.2082,
+      "keywords": [
+        "電力碳足跡(2017)",
+        "電力碳足跡"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
+      "announce_year": "2019"
+    },
+    {
+      "factor_code": "MOENV-0809",
+      "factor_name": "表面白紙板",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
       "declared_unit": "公斤(kg)",
       "unit_to_base_gram": 1000.0,
       "is_weight_unit": 1,
-      "kg_co2e": 0.0682,
-      "direct_kg_co2e": 0.04774,
-      "hidden_supply_kg_co2e": 0.02046,
+      "kg_co2e": 0.32,
+      "direct_kg_co2e": 0.224,
+      "hidden_supply_kg_co2e": 0.096,
       "keywords": [
-        "柴油（未燃燒，韓國，2000）",
-        "柴油",
-        "未燃燒",
-        "韓國"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0787",
-      "factor_name": "汽油（未燃燒，韓國，2000）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 0.0832,
-      "direct_kg_co2e": 0.05824,
-      "hidden_supply_kg_co2e": 0.02496,
-      "keywords": [
-        "汽油（未燃燒，韓國，2000）",
-        "汽油",
-        "未燃燒",
-        "韓國"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0789",
-      "factor_name": "液化石油氣（未燃燒，韓國，2006）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 0.394,
-      "direct_kg_co2e": 0.2758,
-      "hidden_supply_kg_co2e": 0.1182,
-      "keywords": [
-        "液化石油氣（未燃燒，韓國，2006）",
-        "液化石油氣",
-        "未燃燒",
-        "韓國"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0790",
-      "factor_name": "液化石油氣（未燃燒，泰國，2008）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 0.412,
-      "direct_kg_co2e": 0.2884,
-      "hidden_supply_kg_co2e": 0.1236,
-      "keywords": [
-        "液化石油氣（未燃燒，泰國，2008）",
-        "液化石油氣",
-        "未燃燒",
-        "泰國"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0791",
-      "factor_name": "汽油（未燃燒，泰國，2005）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 0.706,
-      "direct_kg_co2e": 0.4942,
-      "hidden_supply_kg_co2e": 0.2118,
-      "keywords": [
-        "汽油（未燃燒，泰國，2005）",
-        "汽油",
-        "未燃燒",
-        "泰國"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0793",
-      "factor_name": "柴油（未燃燒，泰國，2005）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 0.328,
-      "direct_kg_co2e": 0.2296,
-      "hidden_supply_kg_co2e": 0.0984,
-      "keywords": [
-        "柴油（未燃燒，泰國，2005）",
-        "柴油",
-        "未燃燒",
-        "泰國"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2018）",
-      "announce_year": "2018"
-    },
-    {
-      "factor_code": "MOENV-0797",
-      "factor_name": "車用汽油(未燃燒，2017)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.658,
-      "direct_kg_co2e": 0.4606,
-      "hidden_supply_kg_co2e": 0.1974,
-      "keywords": [
-        "車用汽油(未燃燒，2017)",
-        "車用汽油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0798",
-      "factor_name": "柴油(未燃燒，2017)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.735,
-      "direct_kg_co2e": 0.5145,
-      "hidden_supply_kg_co2e": 0.2205,
-      "keywords": [
-        "柴油(未燃燒，2017)",
-        "柴油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0799",
-      "factor_name": "柴油(於固定源使用，2017)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.35,
-      "direct_kg_co2e": 2.345,
-      "hidden_supply_kg_co2e": 1.005,
-      "keywords": [
-        "柴油(於固定源使用，2017)",
-        "柴油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0800",
-      "factor_name": "柴油(於公路運輸移動源使用，2017)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.38,
-      "direct_kg_co2e": 2.366,
-      "hidden_supply_kg_co2e": 1.014,
-      "keywords": [
-        "柴油(於公路運輸移動源使用，2017)",
-        "柴油",
-        "於公路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0801",
-      "factor_name": "柴油（於鐵路運輸與非道路運輸移動源使用，2017）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.61,
-      "direct_kg_co2e": 2.527,
-      "hidden_supply_kg_co2e": 1.083,
-      "keywords": [
-        "柴油（於鐵路運輸與非道路運輸移動源使用，2017）",
-        "柴油",
-        "於鐵路運輸與非道路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0802",
-      "factor_name": "柴油（於水路運輸移動源使用，2017）",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.37,
-      "direct_kg_co2e": 2.359,
-      "hidden_supply_kg_co2e": 1.011,
-      "keywords": [
-        "柴油（於水路運輸移動源使用，2017）",
-        "柴油",
-        "於水路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0803",
-      "factor_name": "柴油（於捕撈移動源使用，2017）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.36,
-      "direct_kg_co2e": 2.352,
-      "hidden_supply_kg_co2e": 1.008,
-      "keywords": [
-        "柴油（於捕撈移動源使用，2017）",
-        "柴油",
-        "於捕撈移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0837",
-      "factor_name": "車用汽油(於固定源使用，2017)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.93,
-      "direct_kg_co2e": 2.051,
-      "hidden_supply_kg_co2e": 0.879,
-      "keywords": [
-        "車用汽油(於固定源使用，2017)",
-        "車用汽油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0849",
-      "factor_name": "車用汽油(於移動源使用，2017)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.02,
-      "direct_kg_co2e": 2.114,
-      "hidden_supply_kg_co2e": 0.906,
-      "keywords": [
-        "車用汽油(於移動源使用，2017)",
-        "車用汽油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0851",
-      "factor_name": "液化石油氣(於固定源使用，2017)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.25,
-      "direct_kg_co2e": 1.575,
-      "hidden_supply_kg_co2e": 0.675,
-      "keywords": [
-        "液化石油氣(於固定源使用，2017)",
-        "液化石油氣",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0852",
-      "factor_name": "煤油使用(2017)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.98,
-      "direct_kg_co2e": 2.086,
-      "hidden_supply_kg_co2e": 0.894,
-      "keywords": [
-        "煤油使用(2017)",
-        "煤油使用"
+        "表面白紙板"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
@@ -3759,8 +2484,8 @@
     {
       "factor_code": "MOENV-0854",
       "factor_name": "臺灣自來水(2017)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
       "declared_unit": "立方公尺(m3)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -3775,63 +2500,10 @@
       "announce_year": "2019"
     },
     {
-      "factor_code": "MOENV-0859",
-      "factor_name": "食用烤酥油",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 3.75,
-      "direct_kg_co2e": 2.625,
-      "hidden_supply_kg_co2e": 1.125,
-      "keywords": [
-        "食用烤酥油"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0861",
-      "factor_name": "凝乳塊(未發酵)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 12.4,
-      "direct_kg_co2e": 8.68,
-      "hidden_supply_kg_co2e": 3.72,
-      "keywords": [
-        "凝乳塊(未發酵)",
-        "凝乳塊",
-        "未發酵"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0862",
-      "factor_name": "蔭油膏",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公斤(kg)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 1,
-      "kg_co2e": 1.01,
-      "direct_kg_co2e": 0.707,
-      "hidden_supply_kg_co2e": 0.303,
-      "keywords": [
-        "蔭油膏"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
       "factor_code": "MOENV-0868",
       "factor_name": "洗手乳（1000ml）",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "瓶",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -3840,8 +2512,7 @@
       "hidden_supply_kg_co2e": 0.48,
       "keywords": [
         "洗手乳（1000ml）",
-        "洗手乳",
-        "ml"
+        "洗手乳"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
@@ -3869,8 +2540,8 @@
     {
       "factor_code": "MOENV-0874",
       "factor_name": "茶葉蛋",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "food",
+      "category_label": "餐飲食物",
       "declared_unit": "包",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -3896,8 +2567,7 @@
       "hidden_supply_kg_co2e": 0.3,
       "keywords": [
         "大豆沙拉油（0.6L）",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
@@ -3915,8 +2585,7 @@
       "hidden_supply_kg_co2e": 0.51,
       "keywords": [
         "大豆沙拉油（1L）",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
@@ -3934,8 +2603,7 @@
       "hidden_supply_kg_co2e": 1.02,
       "keywords": [
         "大豆沙拉油（2L）",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
@@ -3953,8 +2621,7 @@
       "hidden_supply_kg_co2e": 1.35,
       "keywords": [
         "大豆沙拉油（2.6L）",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
@@ -3972,8 +2639,7 @@
       "hidden_supply_kg_co2e": 1.5,
       "keywords": [
         "大豆沙拉油（3L）",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
@@ -3991,8 +2657,7 @@
       "hidden_supply_kg_co2e": 9.0,
       "keywords": [
         "大豆沙拉油（18L）",
-        "大豆沙拉油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
@@ -4010,46 +2675,7 @@
       "hidden_supply_kg_co2e": 9.6,
       "keywords": [
         "大豆沙拉油（19.56L）",
-        "大豆沙拉油",
-        "L"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0883",
-      "factor_name": "烤酥油（2L）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "瓶",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.4,
-      "direct_kg_co2e": 2.38,
-      "hidden_supply_kg_co2e": 1.02,
-      "keywords": [
-        "烤酥油（2L）",
-        "烤酥油",
-        "L"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
-      "announce_year": "2019"
-    },
-    {
-      "factor_code": "MOENV-0884",
-      "factor_name": "烤酥油（18L）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "桶",
-      "unit_to_base_gram": 1.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 30.0,
-      "direct_kg_co2e": 21.0,
-      "hidden_supply_kg_co2e": 9.0,
-      "keywords": [
-        "烤酥油（18L）",
-        "烤酥油",
-        "L"
+        "大豆沙拉油"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
@@ -4068,7 +2694,6 @@
       "keywords": [
         "瓶裝水（330ml，PET包裝）",
         "瓶裝水",
-        "ml",
         "PET包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
@@ -4088,254 +2713,43 @@
       "keywords": [
         "瓶裝水（1500ml，PET包裝）",
         "瓶裝水",
-        "ml",
         "PET包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2019）",
       "announce_year": "2019"
     },
     {
-      "factor_code": "MOENV-0892",
-      "factor_name": "柴油(未燃燒，2018)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-0888",
+      "factor_name": "電力碳足跡(2018)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.724,
-      "direct_kg_co2e": 0.5068,
-      "hidden_supply_kg_co2e": 0.2172,
+      "kg_co2e": 0.642,
+      "direct_kg_co2e": 0.4494,
+      "hidden_supply_kg_co2e": 0.1926,
       "keywords": [
-        "柴油(未燃燒，2018)",
-        "柴油",
-        "未燃燒"
+        "電力碳足跡(2018)",
+        "電力碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
       "announce_year": "2020"
     },
     {
-      "factor_code": "MOENV-0893",
-      "factor_name": "柴油(於固定源使用，2018)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-0889",
+      "factor_name": "電力間接碳足跡(2018)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 3.34,
-      "direct_kg_co2e": 2.338,
-      "hidden_supply_kg_co2e": 1.002,
+      "kg_co2e": 0.109,
+      "direct_kg_co2e": 0.0763,
+      "hidden_supply_kg_co2e": 0.0327,
       "keywords": [
-        "柴油(於固定源使用，2018)",
-        "柴油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0894",
-      "factor_name": "柴油(於公路運輸移動源使用，2018)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.37,
-      "direct_kg_co2e": 2.359,
-      "hidden_supply_kg_co2e": 1.011,
-      "keywords": [
-        "柴油(於公路運輸移動源使用，2018)",
-        "柴油",
-        "於公路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0895",
-      "factor_name": "柴油（於鐵路運輸與非道路運輸移動源使用，2018）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.6,
-      "direct_kg_co2e": 2.52,
-      "hidden_supply_kg_co2e": 1.08,
-      "keywords": [
-        "柴油（於鐵路運輸與非道路運輸移動源使用，2018）",
-        "柴油",
-        "於鐵路運輸與非道路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0896",
-      "factor_name": "柴油（於水路運輸移動源使用，2018）",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.36,
-      "direct_kg_co2e": 2.352,
-      "hidden_supply_kg_co2e": 1.008,
-      "keywords": [
-        "柴油（於水路運輸移動源使用，2018）",
-        "柴油",
-        "於水路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0897",
-      "factor_name": "柴油（於捕撈移動源使用，2018）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.35,
-      "direct_kg_co2e": 2.345,
-      "hidden_supply_kg_co2e": 1.005,
-      "keywords": [
-        "柴油（於捕撈移動源使用，2018）",
-        "柴油",
-        "於捕撈移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0898",
-      "factor_name": "車用汽油(未燃燒，2018)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.65,
-      "direct_kg_co2e": 0.455,
-      "hidden_supply_kg_co2e": 0.195,
-      "keywords": [
-        "車用汽油(未燃燒，2018)",
-        "車用汽油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0899",
-      "factor_name": "車用汽油(於固定源使用，2018)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.92,
-      "direct_kg_co2e": 2.044,
-      "hidden_supply_kg_co2e": 0.876,
-      "keywords": [
-        "車用汽油(於固定源使用，2018)",
-        "車用汽油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0900",
-      "factor_name": "車用汽油(於移動源使用，2018)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.01,
-      "direct_kg_co2e": 2.107,
-      "hidden_supply_kg_co2e": 0.903,
-      "keywords": [
-        "車用汽油(於移動源使用，2018)",
-        "車用汽油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0903",
-      "factor_name": "液化石油氣(於固定源使用，2018)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.25,
-      "direct_kg_co2e": 1.575,
-      "hidden_supply_kg_co2e": 0.675,
-      "keywords": [
-        "液化石油氣(於固定源使用，2018)",
-        "液化石油氣",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0904",
-      "factor_name": "液化石油氣(未燃燒，2018)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.491,
-      "direct_kg_co2e": 0.3437,
-      "hidden_supply_kg_co2e": 0.1473,
-      "keywords": [
-        "液化石油氣(未燃燒，2018)",
-        "液化石油氣",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0905",
-      "factor_name": "煤油使用(2018)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.97,
-      "direct_kg_co2e": 2.079,
-      "hidden_supply_kg_co2e": 0.891,
-      "keywords": [
-        "煤油使用(2018)",
-        "煤油使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
-      "announce_year": "2020"
-    },
-    {
-      "factor_code": "MOENV-0906",
-      "factor_name": "煤油(未燃燒，2018)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.403,
-      "direct_kg_co2e": 0.2821,
-      "hidden_supply_kg_co2e": 0.1209,
-      "keywords": [
-        "煤油(未燃燒，2018)",
-        "煤油",
-        "未燃燒"
+        "電力間接碳足跡(2018)",
+        "電力間接碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
       "announce_year": "2020"
@@ -4354,8 +2768,7 @@
       "keywords": [
         "溫度米(台梗16號)",
         "溫度米",
-        "台梗",
-        "號"
+        "台梗"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
       "announce_year": "2020"
@@ -4408,7 +2821,6 @@
       "keywords": [
         "包裝飲用水(600ml，PET包裝)",
         "包裝飲用水",
-        "ml",
         "PET包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
@@ -4428,7 +2840,6 @@
       "keywords": [
         "包裝飲用水(1460ml，PET包裝)",
         "包裝飲用水",
-        "ml",
         "PET包裝"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
@@ -4469,512 +2880,145 @@
       "announce_year": "2026"
     },
     {
-      "factor_code": "MOENV-0969",
-      "factor_name": "液化石油氣(未燃燒，2019)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-0963",
+      "factor_name": "洗潔精(965ml)",
+      "category_key": "living",
+      "category_label": "生活民生",
+      "declared_unit": "瓶",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.467,
-      "direct_kg_co2e": 0.3269,
-      "hidden_supply_kg_co2e": 0.1401,
+      "kg_co2e": 1.32,
+      "direct_kg_co2e": 0.924,
+      "hidden_supply_kg_co2e": 0.396,
       "keywords": [
-        "液化石油氣(未燃燒，2019)",
-        "液化石油氣",
-        "未燃燒"
+        "洗潔精(965ml)",
+        "洗潔精"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
+      "announce_year": "2020"
+    },
+    {
+      "factor_code": "MOENV-0964",
+      "factor_name": "洗潔精(4830ml)",
+      "category_key": "living",
+      "category_label": "生活民生",
+      "declared_unit": "瓶",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 5.94,
+      "direct_kg_co2e": 4.158,
+      "hidden_supply_kg_co2e": 1.782,
+      "keywords": [
+        "洗潔精(4830ml)",
+        "洗潔精"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2020）",
+      "announce_year": "2020"
+    },
+    {
+      "factor_code": "MOENV-0967",
+      "factor_name": "電力碳足跡(2019)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 0.601,
+      "direct_kg_co2e": 0.4207,
+      "hidden_supply_kg_co2e": 0.1803,
+      "keywords": [
+        "電力碳足跡(2019)",
+        "電力碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
       "announce_year": "2021"
     },
     {
-      "factor_code": "MOENV-0970",
-      "factor_name": "柴油（於水路運輸移動源使用，2019）",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-0968",
+      "factor_name": "電力間接碳足跡 (2019)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 3.36,
-      "direct_kg_co2e": 2.352,
-      "hidden_supply_kg_co2e": 1.008,
+      "kg_co2e": 0.0923,
+      "direct_kg_co2e": 0.06461,
+      "hidden_supply_kg_co2e": 0.02769,
       "keywords": [
-        "柴油（於水路運輸移動源使用，2019）",
-        "柴油",
-        "於水路運輸移動源使用"
+        "電力間接碳足跡 (2019)",
+        "電力間接碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
       "announce_year": "2021"
     },
     {
-      "factor_code": "MOENV-0971",
-      "factor_name": "煤油使用(2019)",
+      "factor_code": "MOENV-0989",
+      "factor_name": "精鹽（食用鹽）",
       "category_key": "food",
       "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
+      "declared_unit": "公斤(kg)",
       "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.98,
-      "direct_kg_co2e": 2.086,
-      "hidden_supply_kg_co2e": 0.894,
-      "keywords": [
-        "煤油使用(2019)",
-        "煤油使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0973",
-      "factor_name": "煤油(未燃燒，2019)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.413,
-      "direct_kg_co2e": 0.2891,
-      "hidden_supply_kg_co2e": 0.1239,
-      "keywords": [
-        "煤油(未燃燒，2019)",
-        "煤油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0974",
-      "factor_name": "柴油（於捕撈移動源使用，2019）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.36,
-      "direct_kg_co2e": 2.352,
-      "hidden_supply_kg_co2e": 1.008,
-      "keywords": [
-        "柴油（於捕撈移動源使用，2019）",
-        "柴油",
-        "於捕撈移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0976",
-      "factor_name": "柴油(未燃燒，2019)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.733,
-      "direct_kg_co2e": 0.5131,
-      "hidden_supply_kg_co2e": 0.2199,
-      "keywords": [
-        "柴油(未燃燒，2019)",
-        "柴油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0977",
-      "factor_name": "車用汽油(未燃燒，2019)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.66,
-      "direct_kg_co2e": 0.462,
-      "hidden_supply_kg_co2e": 0.198,
-      "keywords": [
-        "車用汽油(未燃燒，2019)",
-        "車用汽油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0978",
-      "factor_name": "柴油(於固定源使用，2019)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.35,
-      "direct_kg_co2e": 2.345,
-      "hidden_supply_kg_co2e": 1.005,
-      "keywords": [
-        "柴油(於固定源使用，2019)",
-        "柴油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0979",
-      "factor_name": "車用汽油(於固定源使用，2019)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.93,
-      "direct_kg_co2e": 2.051,
-      "hidden_supply_kg_co2e": 0.879,
-      "keywords": [
-        "車用汽油(於固定源使用，2019)",
-        "車用汽油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0981",
-      "factor_name": "車用汽油(於移動源使用，2019)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.02,
-      "direct_kg_co2e": 2.114,
-      "hidden_supply_kg_co2e": 0.906,
-      "keywords": [
-        "車用汽油(於移動源使用，2019)",
-        "車用汽油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0983",
-      "factor_name": "柴油(於公路運輸移動源使用，2019)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.38,
-      "direct_kg_co2e": 2.366,
-      "hidden_supply_kg_co2e": 1.014,
-      "keywords": [
-        "柴油(於公路運輸移動源使用，2019)",
-        "柴油",
-        "於公路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0986",
-      "factor_name": "柴油（於鐵路運輸與非道路運輸移動源使用，2019）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.61,
-      "direct_kg_co2e": 2.527,
-      "hidden_supply_kg_co2e": 1.083,
-      "keywords": [
-        "柴油（於鐵路運輸與非道路運輸移動源使用，2019）",
-        "柴油",
-        "於鐵路運輸與非道路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0988",
-      "factor_name": "液化石油氣(於固定源使用，2019)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.22,
-      "direct_kg_co2e": 1.554,
-      "hidden_supply_kg_co2e": 0.666,
-      "keywords": [
-        "液化石油氣(於固定源使用，2019)",
-        "液化石油氣",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
-      "announce_year": "2021"
-    },
-    {
-      "factor_code": "MOENV-0995",
-      "factor_name": "柴油(未燃燒，2020)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.73,
-      "direct_kg_co2e": 0.511,
-      "hidden_supply_kg_co2e": 0.219,
-      "keywords": [
-        "柴油(未燃燒，2020)",
-        "柴油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-0996",
-      "factor_name": "柴油(於固定源使用，2020)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.34,
-      "direct_kg_co2e": 2.338,
-      "hidden_supply_kg_co2e": 1.002,
-      "keywords": [
-        "柴油(於固定源使用，2020)",
-        "柴油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-0997",
-      "factor_name": "柴油(於公路運輸移動源使用，2020)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.38,
-      "direct_kg_co2e": 2.366,
-      "hidden_supply_kg_co2e": 1.014,
-      "keywords": [
-        "柴油(於公路運輸移動源使用，2020)",
-        "柴油",
-        "於公路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-0998",
-      "factor_name": "柴油（於鐵路運輸與非道路運輸移動源使用，2020）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.61,
-      "direct_kg_co2e": 2.527,
-      "hidden_supply_kg_co2e": 1.083,
-      "keywords": [
-        "柴油（於鐵路運輸與非道路運輸移動源使用，2020）",
-        "柴油",
-        "於鐵路運輸與非道路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-0999",
-      "factor_name": "柴油（於水路運輸移動源使用，2020）",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.36,
-      "direct_kg_co2e": 2.352,
-      "hidden_supply_kg_co2e": 1.008,
-      "keywords": [
-        "柴油（於水路運輸移動源使用，2020）",
-        "柴油",
-        "於水路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1000",
-      "factor_name": "柴油（於捕撈移動源使用，2020）",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.35,
-      "direct_kg_co2e": 2.345,
-      "hidden_supply_kg_co2e": 1.005,
-      "keywords": [
-        "柴油（於捕撈移動源使用，2020）",
-        "柴油",
-        "於捕撈移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1001",
-      "factor_name": "車用汽油(未燃燒，2020)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.657,
-      "direct_kg_co2e": 0.4599,
-      "hidden_supply_kg_co2e": 0.1971,
-      "keywords": [
-        "車用汽油(未燃燒，2020)",
-        "車用汽油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1002",
-      "factor_name": "車用汽油(於固定源使用，2020)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.93,
-      "direct_kg_co2e": 2.051,
-      "hidden_supply_kg_co2e": 0.879,
-      "keywords": [
-        "車用汽油(於固定源使用，2020)",
-        "車用汽油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1003",
-      "factor_name": "車用汽油(於移動源使用，2020)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.01,
-      "direct_kg_co2e": 2.107,
-      "hidden_supply_kg_co2e": 0.903,
-      "keywords": [
-        "車用汽油(於移動源使用，2020)",
-        "車用汽油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1006",
-      "factor_name": "液化石油氣(於固定源使用，2020)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.22,
-      "direct_kg_co2e": 1.554,
-      "hidden_supply_kg_co2e": 0.666,
-      "keywords": [
-        "液化石油氣(於固定源使用，2020)",
-        "液化石油氣",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1007",
-      "factor_name": "液化石油氣(未燃燒，2020)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.467,
-      "direct_kg_co2e": 0.3269,
-      "hidden_supply_kg_co2e": 0.1401,
-      "keywords": [
-        "液化石油氣(未燃燒，2020)",
-        "液化石油氣",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1008",
-      "factor_name": "煤油使用(2020)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.98,
-      "direct_kg_co2e": 2.086,
-      "hidden_supply_kg_co2e": 0.894,
-      "keywords": [
-        "煤油使用(2020)",
-        "煤油使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1009",
-      "factor_name": "煤油(未燃燒，2020)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.411,
-      "direct_kg_co2e": 0.2877,
-      "hidden_supply_kg_co2e": 0.1233,
-      "keywords": [
-        "煤油(未燃燒，2020)",
-        "煤油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
-      "announce_year": "2022"
-    },
-    {
-      "factor_code": "MOENV-1018",
-      "factor_name": "轉化液糖(20公噸)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公噸(mt)",
-      "unit_to_base_gram": 1000000.0,
       "is_weight_unit": 1,
-      "kg_co2e": 23800.0,
-      "direct_kg_co2e": 16660.0,
-      "hidden_supply_kg_co2e": 7140.0,
+      "kg_co2e": 0.0688,
+      "direct_kg_co2e": 0.04816,
+      "hidden_supply_kg_co2e": 0.02064,
       "keywords": [
-        "轉化液糖(20公噸)",
-        "轉化液糖",
-        "公噸"
+        "精鹽（食用鹽）",
+        "精鹽",
+        "食用鹽"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2021）",
+      "announce_year": "2021"
+    },
+    {
+      "factor_code": "MOENV-0991",
+      "factor_name": "電力碳足跡(2020)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 0.59,
+      "direct_kg_co2e": 0.413,
+      "hidden_supply_kg_co2e": 0.177,
+      "keywords": [
+        "電力碳足跡(2020)",
+        "電力碳足跡"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
+      "announce_year": "2022"
+    },
+    {
+      "factor_code": "MOENV-0992",
+      "factor_name": "電力間接碳足跡(2020)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 0.0882,
+      "direct_kg_co2e": 0.06174,
+      "hidden_supply_kg_co2e": 0.02646,
+      "keywords": [
+        "電力間接碳足跡(2020)",
+        "電力間接碳足跡"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
+      "announce_year": "2022"
+    },
+    {
+      "factor_code": "MOENV-1051",
+      "factor_name": "甘蔗吸管",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "支",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 0.00478,
+      "direct_kg_co2e": 0.003346,
+      "hidden_supply_kg_co2e": 0.001434,
+      "keywords": [
+        "甘蔗吸管"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2022）",
       "announce_year": "2022"
@@ -4982,8 +3026,8 @@
     {
       "factor_code": "MOENV-1062",
       "factor_name": "臺灣自來水(2020)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
       "declared_unit": "立方公尺(m3)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -5000,8 +3044,8 @@
     {
       "factor_code": "MOENV-1063",
       "factor_name": "臺北自來水(2020)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
       "declared_unit": "立方公尺(m3)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -5016,552 +3060,270 @@
       "announce_year": "2022"
     },
     {
-      "factor_code": "MOENV-1068",
-      "factor_name": "柴油(未燃燒，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-1064",
+      "factor_name": "電力碳足跡(2021)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.673,
-      "direct_kg_co2e": 0.4711,
-      "hidden_supply_kg_co2e": 0.2019,
+      "kg_co2e": 0.606,
+      "direct_kg_co2e": 0.4242,
+      "hidden_supply_kg_co2e": 0.1818,
       "keywords": [
-        "柴油(未燃燒，2021)",
-        "柴油",
-        "未燃燒"
+        "電力碳足跡(2021)",
+        "電力碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
       "announce_year": "2023"
     },
     {
-      "factor_code": "MOENV-1069",
-      "factor_name": "柴油(於固定源使用，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-1065",
+      "factor_name": "電力間接碳足跡(2021)",
+      "category_key": "utility",
+      "category_label": "水電瓦斯",
+      "declared_unit": "度(kwh)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 3.29,
-      "direct_kg_co2e": 2.303,
-      "hidden_supply_kg_co2e": 0.987,
+      "kg_co2e": 0.0973,
+      "direct_kg_co2e": 0.06811,
+      "hidden_supply_kg_co2e": 0.02919,
       "keywords": [
-        "柴油(於固定源使用，2021)",
-        "柴油",
-        "於固定源使用"
+        "電力間接碳足跡(2021)",
+        "電力間接碳足跡"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
       "announce_year": "2023"
     },
     {
-      "factor_code": "MOENV-1070",
-      "factor_name": "柴油(於公路運輸移動源使用，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-1091",
+      "factor_name": "雙層瓦楞紙箱(AB楞，釘箱)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "平方公尺(m2)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 3.32,
-      "direct_kg_co2e": 2.324,
-      "hidden_supply_kg_co2e": 0.996,
+      "kg_co2e": 1.69,
+      "direct_kg_co2e": 1.183,
+      "hidden_supply_kg_co2e": 0.507,
       "keywords": [
-        "柴油(於公路運輸移動源使用，2021)",
-        "柴油",
-        "於公路運輸移動源使用"
+        "雙層瓦楞紙箱(AB楞，釘箱)",
+        "雙層瓦楞紙箱",
+        "AB楞",
+        "釘箱"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
       "announce_year": "2023"
     },
     {
-      "factor_code": "MOENV-1071",
-      "factor_name": "柴油(於鐵路運輸與非道路運輸移動源使用，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-1092",
+      "factor_name": "雙層瓦楞紙箱(AB楞，貼箱)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "平方公尺(m2)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 3.56,
-      "direct_kg_co2e": 2.492,
-      "hidden_supply_kg_co2e": 1.068,
+      "kg_co2e": 1.33,
+      "direct_kg_co2e": 0.931,
+      "hidden_supply_kg_co2e": 0.399,
       "keywords": [
-        "柴油(於鐵路運輸與非道路運輸移動源使用，2021)",
-        "柴油",
-        "於鐵路運輸與非道路運輸移動源使用"
+        "雙層瓦楞紙箱(AB楞，貼箱)",
+        "雙層瓦楞紙箱",
+        "AB楞",
+        "貼箱"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
       "announce_year": "2023"
     },
     {
-      "factor_code": "MOENV-1072",
-      "factor_name": "柴油(於水路運輸移動源使用，2021)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-1093",
+      "factor_name": "雙層瓦楞紙箱(AB楞，加權平均)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "平方公尺(m2)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 3.3,
-      "direct_kg_co2e": 2.31,
-      "hidden_supply_kg_co2e": 0.99,
+      "kg_co2e": 1.46,
+      "direct_kg_co2e": 1.022,
+      "hidden_supply_kg_co2e": 0.438,
       "keywords": [
-        "柴油(於水路運輸移動源使用，2021)",
-        "柴油",
-        "於水路運輸移動源使用"
+        "雙層瓦楞紙箱(AB楞，加權平均)",
+        "雙層瓦楞紙箱",
+        "AB楞",
+        "加權平均"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
       "announce_year": "2023"
     },
     {
-      "factor_code": "MOENV-1073",
-      "factor_name": "柴油(於捕撈移動源使用，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-1094",
+      "factor_name": "單層瓦楞紙箱(A楞，釘箱)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "平方公尺(m2)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 3.29,
-      "direct_kg_co2e": 2.303,
-      "hidden_supply_kg_co2e": 0.987,
+      "kg_co2e": 1.21,
+      "direct_kg_co2e": 0.847,
+      "hidden_supply_kg_co2e": 0.363,
       "keywords": [
-        "柴油(於捕撈移動源使用，2021)",
-        "柴油",
-        "於捕撈移動源使用"
+        "單層瓦楞紙箱(A楞，釘箱)",
+        "單層瓦楞紙箱",
+        "A楞",
+        "釘箱"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
       "announce_year": "2023"
     },
     {
-      "factor_code": "MOENV-1074",
-      "factor_name": "車用汽油(未燃燒，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-1095",
+      "factor_name": "單層瓦楞紙箱(A楞，貼箱)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "平方公尺(m2)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 0.604,
-      "direct_kg_co2e": 0.4228,
-      "hidden_supply_kg_co2e": 0.1812,
+      "kg_co2e": 1.11,
+      "direct_kg_co2e": 0.777,
+      "hidden_supply_kg_co2e": 0.333,
       "keywords": [
-        "車用汽油(未燃燒，2021)",
-        "車用汽油",
-        "未燃燒"
+        "單層瓦楞紙箱(A楞，貼箱)",
+        "單層瓦楞紙箱",
+        "A楞",
+        "貼箱"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
       "announce_year": "2023"
     },
     {
-      "factor_code": "MOENV-1075",
-      "factor_name": "車用汽油(於固定源使用，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-1096",
+      "factor_name": "單層瓦楞紙箱(B楞，釘箱)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "平方公尺(m2)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 2.88,
-      "direct_kg_co2e": 2.016,
-      "hidden_supply_kg_co2e": 0.864,
+      "kg_co2e": 0.895,
+      "direct_kg_co2e": 0.6265,
+      "hidden_supply_kg_co2e": 0.2685,
       "keywords": [
-        "車用汽油(於固定源使用，2021)",
-        "車用汽油",
-        "於固定源使用"
+        "單層瓦楞紙箱(B楞，釘箱)",
+        "單層瓦楞紙箱",
+        "B楞",
+        "釘箱"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
       "announce_year": "2023"
     },
     {
-      "factor_code": "MOENV-1076",
-      "factor_name": "車用汽油(於移動源使用，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-1097",
+      "factor_name": "單層瓦楞紙箱(B楞，貼箱)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "平方公尺(m2)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 2.92,
-      "direct_kg_co2e": 2.044,
-      "hidden_supply_kg_co2e": 0.876,
+      "kg_co2e": 1.03,
+      "direct_kg_co2e": 0.721,
+      "hidden_supply_kg_co2e": 0.309,
       "keywords": [
-        "車用汽油(於移動源使用，2021)",
-        "車用汽油",
-        "於移動源使用"
+        "單層瓦楞紙箱(B楞，貼箱)",
+        "單層瓦楞紙箱",
+        "B楞",
+        "貼箱"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
       "announce_year": "2023"
     },
     {
-      "factor_code": "MOENV-1079",
-      "factor_name": "液化石油氣(於固定源使用，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
+      "factor_code": "MOENV-1098",
+      "factor_name": "單層瓦楞紙箱(加權平均)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "平方公尺(m2)",
+      "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
-      "kg_co2e": 2.21,
-      "direct_kg_co2e": 1.547,
-      "hidden_supply_kg_co2e": 0.663,
+      "kg_co2e": 1.1,
+      "direct_kg_co2e": 0.77,
+      "hidden_supply_kg_co2e": 0.33,
       "keywords": [
-        "液化石油氣(於固定源使用，2021)",
-        "液化石油氣",
-        "於固定源使用"
+        "單層瓦楞紙箱(加權平均)",
+        "單層瓦楞紙箱",
+        "加權平均"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
       "announce_year": "2023"
     },
     {
-      "factor_code": "MOENV-1080",
-      "factor_name": "液化石油氣(未燃燒，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.453,
-      "direct_kg_co2e": 0.3171,
-      "hidden_supply_kg_co2e": 0.1359,
-      "keywords": [
-        "液化石油氣(未燃燒，2021)",
-        "液化石油氣",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
-      "announce_year": "2023"
-    },
-    {
-      "factor_code": "MOENV-1081",
-      "factor_name": "煤油使用(2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.91,
-      "direct_kg_co2e": 2.037,
-      "hidden_supply_kg_co2e": 0.873,
-      "keywords": [
-        "煤油使用(2021)",
-        "煤油使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
-      "announce_year": "2023"
-    },
-    {
-      "factor_code": "MOENV-1082",
-      "factor_name": "煤油(未燃燒，2021)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.353,
-      "direct_kg_co2e": 0.2471,
-      "hidden_supply_kg_co2e": 0.1059,
-      "keywords": [
-        "煤油(未燃燒，2021)",
-        "煤油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
-      "announce_year": "2023"
-    },
-    {
-      "factor_code": "MOENV-1114",
-      "factor_name": "燃料油未燃燒(蒸餘油/重油未燃燒，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.7687,
-      "direct_kg_co2e": 0.53809,
-      "hidden_supply_kg_co2e": 0.23061,
-      "keywords": [
-        "燃料油未燃燒(蒸餘油/重油未燃燒，2022)",
-        "燃料油未燃燒",
-        "蒸餘油",
-        "重油未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1115",
-      "factor_name": "燃料油使用(蒸餘油/重油使用，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.889,
-      "direct_kg_co2e": 2.7223,
-      "hidden_supply_kg_co2e": 1.1667,
-      "keywords": [
-        "燃料油使用(蒸餘油/重油使用，2022)",
-        "燃料油使用",
-        "蒸餘油",
-        "重油使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1117",
-      "factor_name": "車用汽油(未燃燒，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.6078,
-      "direct_kg_co2e": 0.42546,
-      "hidden_supply_kg_co2e": 0.18234,
-      "keywords": [
-        "車用汽油(未燃燒，2022)",
-        "車用汽油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1118",
-      "factor_name": "車用汽油(於固定源使用，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.879,
-      "direct_kg_co2e": 2.0153,
-      "hidden_supply_kg_co2e": 0.8637,
-      "keywords": [
-        "車用汽油(於固定源使用，2022)",
-        "車用汽油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1119",
-      "factor_name": "車用汽油(於移動源使用，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.93,
-      "direct_kg_co2e": 2.051,
-      "hidden_supply_kg_co2e": 0.879,
-      "keywords": [
-        "車用汽油(於移動源使用，2022)",
-        "車用汽油",
-        "於移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1120",
-      "factor_name": "煤油(未燃燒，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.3575,
-      "direct_kg_co2e": 0.25025,
-      "hidden_supply_kg_co2e": 0.10725,
-      "keywords": [
-        "煤油(未燃燒，2022)",
-        "煤油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1121",
-      "factor_name": "煤油使用(2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.925,
-      "direct_kg_co2e": 2.0475,
-      "hidden_supply_kg_co2e": 0.8775,
-      "keywords": [
-        "煤油使用(2022)",
-        "煤油使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1122",
-      "factor_name": "柴油(未燃燒，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.677,
-      "direct_kg_co2e": 0.4739,
-      "hidden_supply_kg_co2e": 0.2031,
-      "keywords": [
-        "柴油(未燃燒，2022)",
-        "柴油",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1123",
-      "factor_name": "柴油(於固定源使用，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.292,
-      "direct_kg_co2e": 2.3044,
-      "hidden_supply_kg_co2e": 0.9876,
-      "keywords": [
-        "柴油(於固定源使用，2022)",
-        "柴油",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1124",
-      "factor_name": "柴油(於公路運輸移動源使用，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.324,
-      "direct_kg_co2e": 2.3268,
-      "hidden_supply_kg_co2e": 0.9972,
-      "keywords": [
-        "柴油(於公路運輸移動源使用，2022)",
-        "柴油",
-        "於公路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1125",
-      "factor_name": "柴油(於鐵路運輸與非道路運輸移動源使用，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.562,
-      "direct_kg_co2e": 2.4934,
-      "hidden_supply_kg_co2e": 1.0686,
-      "keywords": [
-        "柴油(於鐵路運輸與非道路運輸移動源使用，2022)",
-        "柴油",
-        "於鐵路運輸與非道路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1126",
-      "factor_name": "柴油(於水路運輸移動源使用，2022)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.309,
-      "direct_kg_co2e": 2.3163,
-      "hidden_supply_kg_co2e": 0.9927,
-      "keywords": [
-        "柴油(於水路運輸移動源使用，2022)",
-        "柴油",
-        "於水路運輸移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1127",
-      "factor_name": "柴油(於捕撈移動源使用，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 3.299,
-      "direct_kg_co2e": 2.3093,
-      "hidden_supply_kg_co2e": 0.9897,
-      "keywords": [
-        "柴油(於捕撈移動源使用，2022)",
-        "柴油",
-        "於捕撈移動源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1128",
-      "factor_name": "液化石油氣(未燃燒，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 0.4559,
-      "direct_kg_co2e": 0.31913,
-      "hidden_supply_kg_co2e": 0.13677,
-      "keywords": [
-        "液化石油氣(未燃燒，2022)",
-        "液化石油氣",
-        "未燃燒"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1129",
-      "factor_name": "液化石油氣(於固定源使用，2022)",
-      "category_key": "food",
-      "category_label": "餐飲食物",
-      "declared_unit": "公升(L)",
-      "unit_to_base_gram": 1000.0,
-      "is_weight_unit": 0,
-      "kg_co2e": 2.21,
-      "direct_kg_co2e": 1.547,
-      "hidden_supply_kg_co2e": 0.663,
-      "keywords": [
-        "液化石油氣(於固定源使用，2022)",
-        "液化石油氣",
-        "於固定源使用"
-      ],
-      "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
-      "announce_year": "2025"
-    },
-    {
-      "factor_code": "MOENV-1137",
-      "factor_name": "聚氯乙烯粉(微懸浮乳化粉)",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "factor_code": "MOENV-1099",
+      "factor_name": "瓦楞紙板(AB楞)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
       "declared_unit": "公斤(kg)",
       "unit_to_base_gram": 1000.0,
       "is_weight_unit": 1,
-      "kg_co2e": 2.449,
-      "direct_kg_co2e": 1.7143,
-      "hidden_supply_kg_co2e": 0.7347,
+      "kg_co2e": 1.3,
+      "direct_kg_co2e": 0.91,
+      "hidden_supply_kg_co2e": 0.39,
       "keywords": [
-        "聚氯乙烯粉(微懸浮乳化粉)",
-        "聚氯乙烯粉",
-        "微懸浮乳化粉"
+        "瓦楞紙板(AB楞)",
+        "瓦楞紙板",
+        "AB楞"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
+      "announce_year": "2023"
+    },
+    {
+      "factor_code": "MOENV-1100",
+      "factor_name": "瓦楞紙板(A楞)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "公斤(kg)",
+      "unit_to_base_gram": 1000.0,
+      "is_weight_unit": 1,
+      "kg_co2e": 1.06,
+      "direct_kg_co2e": 0.742,
+      "hidden_supply_kg_co2e": 0.318,
+      "keywords": [
+        "瓦楞紙板(A楞)",
+        "瓦楞紙板",
+        "A楞"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
+      "announce_year": "2023"
+    },
+    {
+      "factor_code": "MOENV-1101",
+      "factor_name": "瓦楞紙板(B楞)",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "公斤(kg)",
+      "unit_to_base_gram": 1000.0,
+      "is_weight_unit": 1,
+      "kg_co2e": 0.813,
+      "direct_kg_co2e": 0.5691,
+      "hidden_supply_kg_co2e": 0.2439,
+      "keywords": [
+        "瓦楞紙板(B楞)",
+        "瓦楞紙板",
+        "B楞"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2023）",
+      "announce_year": "2023"
+    },
+    {
+      "factor_code": "MOENV-1133",
+      "factor_name": "裱面紙板",
+      "category_key": "packaging",
+      "category_label": "包裝耗材",
+      "declared_unit": "公斤(kg)",
+      "unit_to_base_gram": 1000.0,
+      "is_weight_unit": 1,
+      "kg_co2e": 0.8765,
+      "direct_kg_co2e": 0.61355,
+      "hidden_supply_kg_co2e": 0.26295,
+      "keywords": [
+        "裱面紙板"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2025）",
       "announce_year": "2025"
@@ -5681,8 +3443,8 @@
     {
       "factor_code": "MOENV-1180",
       "factor_name": "洗手乳",
-      "category_key": "beverage",
-      "category_label": "樂活飲品",
+      "category_key": "living",
+      "category_label": "生活民生",
       "declared_unit": "毫升(ml)",
       "unit_to_base_gram": 1.0,
       "is_weight_unit": 0,
@@ -5742,8 +3504,25 @@
       "hidden_supply_kg_co2e": 0.9567,
       "keywords": [
         "大捲筒衛生紙（1公斤）",
-        "大捲筒衛生紙",
-        "公斤"
+        "大捲筒衛生紙"
+      ],
+      "source": "環境部產品碳足跡係數庫（CFP_P_02，2026）",
+      "announce_year": "2026"
+    },
+    {
+      "factor_code": "MOENV-1187",
+      "factor_name": "牙膏（145公克）",
+      "category_key": "living",
+      "category_label": "生活民生",
+      "declared_unit": "條",
+      "unit_to_base_gram": 1.0,
+      "is_weight_unit": 0,
+      "kg_co2e": 0.5282,
+      "direct_kg_co2e": 0.36974,
+      "hidden_supply_kg_co2e": 0.15846,
+      "keywords": [
+        "牙膏（145公克）",
+        "牙膏"
       ],
       "source": "環境部產品碳足跡係數庫（CFP_P_02，2026）",
       "announce_year": "2026"

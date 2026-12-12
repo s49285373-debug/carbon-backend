@@ -66,27 +66,34 @@ def clean_raw_item_name(raw_name: str, cfg: Optional[Dict[str, Any]] = None) -> 
 
 
 def extract_measure_from_text(text: str) -> Tuple[Optional[float], Optional[str]]:
-    """從品名中抽取出公克/公斤/毫升/公升，並統一回傳 (數值, 'g' 或 'ml')。"""
+    """從品名中抽取出公克/公斤/毫升/公升，並統一回傳 (數值, 'g' 或 'ml')。
+
+    註：中文字在 Python 的 Unicode 正規表示式中屬於 \\w，因此不能用 \\b 判斷單位結尾
+    （例如「鮮乳936ml裝」的 ml 後面接中文時 \\b 會失效），改用 (?![A-Za-z])。
+    """
     if not text:
         return None, None
 
-    m_kg = re.search(r"(\d+(?:\.\d+)?)\s*(公斤|kg|KG)\b", text)
+    end = r"(?![A-Za-z])"
+
+    m_kg = re.search(r"(\d+(?:\.\d+)?)\s*(公斤|kg|KG|Kg)" + end, text)
     if m_kg:
         return float(m_kg.group(1)) * 1000.0, "g"
 
-    m_g = re.search(r"(\d+(?:\.\d+)?)\s*(公克|g|G)\b", text)
-    if m_g:
-        return float(m_g.group(1)), "g"
-
-    m_l = re.search(r"(\d+(?:\.\d+)?)\s*(公升|l|L)\b", text)
-    if m_l:
-        return float(m_l.group(1)) * 1000.0, "ml"
-
-    m_ml = re.search(r"(\d+(?:\.\d+)?)\s*(毫升|ml|mL|ML)\b", text)
+    m_ml = re.search(r"(\d+(?:\.\d+)?)\s*(毫升|ml|mL|ML|cc|CC)" + end, text)
     if m_ml:
         return float(m_ml.group(1)), "ml"
 
-    tail_match = re.search(r"(?:^|[\s\-_])(\d{3,4})$", text.strip())
+    m_g = re.search(r"(\d+(?:\.\d+)?)\s*(公克|克|g|G)" + end, text)
+    if m_g:
+        return float(m_g.group(1)), "g"
+
+    m_l = re.search(r"(\d+(?:\.\d+)?)\s*(公升|l|L)" + end, text)
+    if m_l:
+        return float(m_l.group(1)) * 1000.0, "ml"
+
+    # 例：蘋果紅茶TR600、鮮奶茶 600 → 視為飲品容量 (ml)
+    tail_match = re.search(r"(?:^|[\s\-_A-Za-z])(\d{3,4})$", text.strip())
     if tail_match:
         val = float(tail_match.group(1))
         if 100.0 <= val <= 2000.0:
@@ -95,36 +102,48 @@ def extract_measure_from_text(text: str) -> Tuple[Optional[float], Optional[str]
     return None, None
 
 
+def _extract_unit_token(unit: str) -> str:
+    """「公克 (g)」→「g」；「公斤（kg）」→「kg」；其餘回傳去除空白後原字串。"""
+    u = (unit or "").strip()
+    m = re.search(r"[（(]\s*([^()（）]+?)\s*[)）]", u)
+    if m:
+        return m.group(1).strip()
+    return u
+
+
 def convert_unit_to_factor(quantity: float, unit: str, cfg: Optional[Dict[str, Any]] = None) -> float:
+    """將份量換算為「公斤或公升」。例：150 公克 (g) → 0.15；1 公斤 (kg) → 1.0。
+
+    舊版以子字串比對 unit_conversions（"g" in "公斤 (kg)" 為真），
+    導致「公斤」被誤當成「公克」而縮小 1000 倍；空字串單位也會誤配第一個鍵。
+    """
     cfg = cfg or load_product_aliases()
     conv_map: Dict[str, Any] = cfg.get("unit_conversions") or {}
-    u_clean = (unit or "").strip()
-    u_lower = u_clean.lower()
+    token = _extract_unit_token(unit)
+    candidates = [token, token.lower(), (unit or "").strip()]
 
     factor: Optional[float] = None
-    if u_clean in conv_map:
-        factor = float(conv_map[u_clean])
-    elif u_lower in conv_map:
-        factor = float(conv_map[u_lower])
-    else:
-        for k, v in conv_map.items():
-            if k.lower() in u_lower or u_clean in k:
-                factor = float(v)
-                break
+    for cand in candidates:
+        if cand and cand in conv_map:
+            factor = float(conv_map[cand])
+            break
 
     if factor is None:
-        if "公斤" in u_lower or u_lower == "kg":
+        low = token.lower()
+        if "公斤" in low or low in ("kg",):
             factor = 1.0
-        elif "公克" in u_lower or u_lower in ("g", "ml", "毫升"):
+        elif "公克" in low or low in ("g", "克"):
             factor = 0.001
-        elif "公升" in u_lower or u_lower == "l":
+        elif "毫升" in low or low in ("ml", "cc"):
+            factor = 0.001
+        elif "公升" in low or low == "l":
             factor = 1.0
-        elif "台斤" in u_lower or "斤" in u_lower:
+        elif "台斤" in low or low == "斤":
             factor = 0.6
-        elif "兩" in u_lower:
+        elif "兩" in low:
             factor = 0.0375
         else:
-            factor = 1.0
+            factor = 1.0  # 份、杯、顆等計數單位維持原數量
 
     return float(quantity) * factor
 
