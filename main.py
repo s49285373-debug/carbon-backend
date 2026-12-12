@@ -87,6 +87,11 @@ class InvoiceCreateRequest(BaseModel):
 
 @app.post("/api/register")
 def register_user(user: RegisterRequest):
+    if not re.fullmatch(r"09\d{8}", user.phone):
+        raise HTTPException(status_code=400, detail="手機號碼格式錯誤")
+    if len(user.password) < 6:
+        raise HTTPException(status_code=400, detail="密碼至少 6 碼")
+
     connection = get_db_connection()
     try:
         with connection.cursor() as cursor:
@@ -104,7 +109,7 @@ def register_user(user: RegisterRequest):
             sql_insert = (
                 "INSERT INTO users (phone, password, nickname, role) VALUES (%s, %s, %s, %s)"
             )
-            cursor.execute(sql_insert, (user.phone, hashed_password, user.nickname, user.role))
+            cursor.execute(sql_insert, (user.phone, hashed_password, user.nickname, "general"))
             connection.commit()
 
         return {
@@ -113,7 +118,7 @@ def register_user(user: RegisterRequest):
             "data": {
                 "phone": user.phone,
                 "nickname": user.nickname,
-                "role": user.role,
+                "role": "general",
             },
         }
     finally:
@@ -329,25 +334,15 @@ def parse_roc_date_to_slash(roc_7digits: str) -> str | None:
 
 
 def parse_qr_header_amount(header: str) -> float:
-    if len(header) >= 37:
-        total_seg = header[29:37].strip()
-        if total_seg.isdigit():
-            val = float(int(total_seg))
-            if val > 0:
-                return val
+    # 總計額（29-37）優先，其次銷售額（21-29），皆為十六進位
+    for start, end in ((29, 37), (21, 29)):
+        seg = header[start:end].strip()
         try:
-            val_hex = float(int(total_seg, 16))
-            if val_hex > 0:
-                return val_hex
+            val = int(seg, 16)
         except ValueError:
-            pass
-
-    if len(header) >= 29:
-        sales_seg = header[21:29].strip()
-        if sales_seg.isdigit():
-            val = float(int(sales_seg))
-            if val > 0:
-                return val
+            continue
+        if val > 0:
+            return float(val)
     return 0.0
 
 
