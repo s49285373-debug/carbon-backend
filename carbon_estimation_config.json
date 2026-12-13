@@ -74,6 +74,82 @@
   },
   "advice_groups": [
     {
+      "name": "牛排改雞排或豬排",
+      "match": "牛排|沙朗|菲力|肋眼|牛小排",
+      "alt_keywords": [
+        "雞排",
+        "豬排"
+      ],
+      "saving_ntd_per_unit": 100
+    },
+    {
+      "name": "牛肉漢堡改雞肉或魚排漢堡",
+      "match": "牛肉漢堡|牛肉堡|大麥克|華堡|吉事堡|麥香堡",
+      "alt_keywords": [
+        "雞肉漢堡",
+        "魚排漢堡"
+      ],
+      "saving_ntd_per_unit": 10
+    },
+    {
+      "name": "牛肉麵改一般湯麵",
+      "match": "牛肉麵",
+      "alt_keywords": [
+        "湯麵"
+      ],
+      "saving_ntd_per_unit": 60
+    },
+    {
+      "name": "牛肉飯改雞肉或素食便當",
+      "match": "牛肉飯|牛丼|牛肉燴飯|牛肉便當",
+      "alt_keywords": [
+        "雞腿便當",
+        "素食便當"
+      ],
+      "saving_ntd_per_unit": 20
+    },
+    {
+      "name": "生鮮紅肉改雞肉",
+      "match": "豬五花|五花肉|梅花肉|里肌|豬肉片|豬絞肉|火鍋肉片|牛五花|牛肋|牛腱|牛肉 ",
+      "alt_keywords": [
+        "雞肉生鮮"
+      ],
+      "saving_ntd_per_unit": 30
+    },
+    {
+      "name": "豬肉便當改雞腿或素食便當",
+      "match": "排骨|爌肉|控肉|豬排飯|燒肉飯|滷肉飯|魯肉飯|肉燥飯|便當",
+      "alt_keywords": [
+        "雞腿便當",
+        "素食便當"
+      ],
+      "saving_ntd_per_unit": 10
+    },
+    {
+      "name": "豬肉水餃改素食",
+      "match": "水餃|鍋貼|煎餃|餃子",
+      "alt_keywords": [
+        "素食便當"
+      ],
+      "saving_ntd_per_unit": 0
+    },
+    {
+      "name": "拿鐵改美式咖啡",
+      "match": "拿鐵|卡布|摩卡|歐蕾",
+      "alt_keywords": [
+        "美式咖啡"
+      ],
+      "saving_ntd_per_unit": 15
+    },
+    {
+      "name": "鮮奶茶改無奶茶飲",
+      "match": "鮮奶茶|奶綠|奶蓋",
+      "alt_keywords": [
+        "手搖茶飲"
+      ],
+      "saving_ntd_per_unit": 15
+    },
+    {
       "name": "紅肉改白肉或豆製品",
       "match": "牛肉|牛排|牛腩",
       "alt_keywords": [

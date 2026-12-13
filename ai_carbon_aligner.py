@@ -459,14 +459,27 @@ def _compute_fallback_units(
     return q
 
 
+_WEAK_BEVERAGE_HINTS = ("ml", "毫升")
+
+
+# 含食物字但不是食物的詞（「飯店」「茶樹精油」），判斷類別前先移除
+_NON_FOOD_WORDS = re.compile(r"飯店|茶樹|菜瓜布|菜單|奶瓶|肉桂精油")
+
+
 def _infer_category_from_name(item_name: str, default_cat: str) -> str:
+    item_name = _NON_FOOD_WORDS.sub(" ", item_name or "")
     lower = item_name.lower()
-    has_bev = any(h in item_name or h in lower for h in BEVERAGE_HINTS)
+    # 只有「ml」不足以判定為飲品（醬油、洗髮精、洗碗精也以 ml 標示）
+    has_bev = any(
+        h in item_name or h in lower for h in BEVERAGE_HINTS if h not in _WEAK_BEVERAGE_HINTS
+    )
     has_food = any(h in item_name or h in lower for h in FOOD_HINTS)
     if has_bev and not has_food:
         return "beverage"
     if has_food and not has_bev:
         return "food"
+    if has_bev and has_food and _is_egg_item(item_name):
+        return "food"  # 茶葉蛋、蛋蜜汁以外的蛋類
     if "紅茶" in item_name or "綠茶" in item_name or "茶" in item_name:
         return "beverage"
     return default_cat
@@ -491,6 +504,16 @@ _PACKAGING_WORD = re.compile(
     r"^(?:瓶裝|罐裝|盒裝|袋裝|桶裝|箱裝|紙箱|收縮膜|鋁箔包裝|鋁箔包|寶特瓶裝|寶特瓶|軟管包裝|瓶裝包裝|PET包裝|包裝|散裝|冷凍|冷藏|生鮮|台灣|臺灣|國產|進口|原味)$",
     re.I,
 )
+EXT_FACTOR_CONFIDENCE = 0.78
+
+# 發票常見異體字統一（「鷄腿堡」→「雞腿堡」、「卸粧」→「卸妝」）
+_VARIANT_CHARS = str.maketrans({"鷄": "雞", "粧": "妝", "臺": "台", "麪": "麵", "裏": "裡"})
+
+
+def _unify_variants(text: str) -> str:
+    return (text or "").translate(_VARIANT_CHARS)
+
+
 _UNIT_TOKEN = re.compile(r"^(?:ml|g|kg|l|cc|pcs|公克|公斤|公升|毫升|克|包|瓶|罐|盒|顆|個|片|袋|入|抽)$", re.I)
 
 
@@ -577,34 +600,61 @@ def _keyword_fallback_candidates(
     （例如「包裝茶飲料 茶 紅茶 綠茶…」），使「蘋果紅茶」可能配到「綠茶」。
     現在優先比對原始品名，並以命中關鍵字長度排序。
     """
-    lower_query = query_text.lower()
-    lower_raw = (raw_name or "").lower()
+    lower_query = _unify_variants(query_text.lower())
+    lower_raw = _unify_variants((raw_name or "").lower())
     # 類別推斷只看原始品名，不看別名展開的查詢字串（「蛋類食品 … 茶葉蛋」含「茶」會讓雞蛋被誤判為飲品）
     inferred_cat = _infer_category_from_name(raw_name or query_text, "")
     item_amount, item_unit = extract_measure_from_text(raw_name or query_text)
     matched: List[Dict[str, Any]] = []
 
     for f in factors_all:
-        kw_list = [str(k).lower() for k in (f.get("keywords") or []) if _usable_keyword(str(k))]
-        name_l = str(f.get("factor_name") or "").lower()
+        kw_list = [_unify_variants(str(k).lower()) for k in (f.get("keywords") or []) if _usable_keyword(str(k))]
+        name_l = _unify_variants(str(f.get("factor_name") or "").lower())
         base_name = re.sub(r"[（(].*?[)）]", "", name_l).strip()
         raw_hits = [k for k in kw_list + [base_name] if k and lower_raw and k in lower_raw]
         query_hits = [k for k in kw_list + [base_name] if k and k in lower_query]
-        if not raw_hits and not query_hits:
+        # 品名較短、被係數名稱包含（例：「衛生紙」→「抽取式衛生紙」）也視為命中，但略低於直接命中
+        raw_core = lower_raw.strip()
+        reverse_lens = [
+            len(k) for k in kw_list + [base_name]
+            if k and not raw_hits and len(raw_core) >= 2 and _usable_keyword(raw_core) and raw_core in k
+        ]
+        reverse_hit = bool(reverse_lens)
+        if not raw_hits and not query_hits and not reverse_hit:
             continue
         best_len = max((len(k) for k in raw_hits), default=0)
         # 原始品名命中優先於只命中別名查詢字串（避免「林鳳營鮮乳」與「豆漿」同分而配錯）
-        sim = (0.80 + min(best_len, 6) * 0.025) if raw_hits else 0.76
+        if raw_hits:
+            sim = 0.80 + min(best_len, 6) * 0.025
+        elif reverse_hit:
+            # 包含品名的係數名稱越接近品名越優先（「抽取式衛生紙」優於「不鏽鋼衛生紙架」）
+            sim = 0.78 + min(len(raw_core), 6) * 0.025 - 0.01 * min(min(reverse_lens) - len(raw_core), 5)
+        else:
+            sim = 0.76
+        if (
+            inferred_cat == "beverage" and not item_unit
+            and int(f.get("is_weight_unit") or 0) == 1 and str(f.get("category_key")) == "beverage"
+        ):
+            # 沒寫容量的飲品優先配「每瓶／每包」係數，避免「蘋果紅茶」配到每公斤紅茶葉
+            sim -= 0.03
+        if str(f.get("factor_code") or "").startswith("EXT-"):
+            # 文獻推估係數：與環境部係數同分時讓環境部優先
+            sim -= 0.02
         if _is_category_conflict(inferred_cat, str(f.get("category_key") or "")):
             sim -= 0.35
-        if _has_egg_mismatch(f"{raw_name} {query_text}", f):
+        # 只看原始品名判斷是否為蛋類（別名展開字串可能含「蛋糕」，會讓「咔啦雞」被誤判為蛋類）
+        if _has_egg_mismatch(raw_name or query_text, f):
             sim -= 0.55
         if _is_unit_mismatch(raw_name or query_text, f):
             sim -= 0.3
-        if item_unit == "ml" and item_amount:
+        if item_unit == "ml" and item_amount and (raw_hits or reverse_hit):
+            # 容量加分只給品名本身命中的係數（避免「鮮乳 250ml」因別名展開配到「奶茶(250ml)」）
             # 有容量的飲品：優先選「每瓶／每包 xxx ml」係數，且容量越接近越好；避開以公斤計的茶葉原料
             pack = re.search(r"(\d+(?:\.\d+)?)\s*(?:ml|毫升)", name_l)
-            if pack:
+            declared_l = str(f.get("declared_unit") or "").lower()
+            if "毫升" in declared_l or declared_l.endswith("(ml)"):
+                sim += 0.05  # 每毫升係數可直接依容量換算，比小包裝等比放大更準確
+            elif pack:
                 sim += 0.04
                 if abs(float(pack.group(1)) - item_amount) <= item_amount * 0.25:
                     sim += 0.02
@@ -631,6 +681,52 @@ def _keyword_fallback_candidates(
 
     matched.sort(key=lambda x: x["similarity"], reverse=True)
     return matched[:3]
+
+
+_OVERLAP_STOP = set("的之與和及份個顆包盒瓶杯碗片條入組套餐小中大特")
+
+
+def _char_overlap_candidates(raw_name: str, factors_all: List[Dict[str, Any]], limit: int = 3) -> List[Dict[str, Any]]:
+    """關鍵字查無候選時，以共同中文字數找出「可能相關」的係數，只供管理者審核參考，不會自動採用。
+
+    例：「麻油雞」→ 炸雞、芝麻油；「紅豆餅」→ 蛋餅、豆花。相似度刻意壓低（< 0.6）。
+    """
+    raw = _unify_variants(re.sub(r"[\d\sA-Za-z.()（）/×xX*+\-:：]", "", raw_name or ""))
+    chars = {c for c in raw if c not in _OVERLAP_STOP}
+    if not chars:
+        return []
+    scored = []
+    for f in factors_all:
+        pool = [_unify_variants(str(k)) for k in (f.get("keywords") or [])]
+        pool.append(_unify_variants(re.sub(r"[（(].*?[)）]", "", str(f.get("factor_name") or ""))))
+        best = 0.0
+        for k in pool:
+            kc = set(k)
+            common = len(chars & kc)
+            if common:
+                best = max(best, (common / len(chars) * common / len(kc)) ** 0.5)
+        if best >= 0.4:
+            scored.append((best, f))
+    scored.sort(key=lambda x: (-x[0], str(x[1].get("factor_code"))))
+    out = []
+    seen = set()
+    for score, f in scored:
+        base = re.sub(r"[（(].*?[)）]", "", str(f.get("factor_name") or "")).strip()
+        if base in seen:  # 同一品項不同包裝（芝麻油 543ml／217ml）只列一次
+            continue
+        seen.add(base)
+        if len(out) >= limit:
+            break
+        total_kg, direct_kg, hidden_kg = _split_carbon_units(f)
+        out.append({
+            "factor_code": str(f.get("factor_code") or ""),
+            "factor_name": str(f.get("factor_name") or ""),
+            "category_key": str(f.get("category_key") or "food"),
+            "kg_co2e": total_kg,
+            "declared_unit": str(f.get("declared_unit") or "件"),
+            "similarity": round(score * 0.6, 4),
+        })
+    return out
 
 
 class AlignItemRequest(BaseModel):
@@ -701,7 +797,8 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
     hinted_cat = _infer_category_from_name(
         f"{req.item_name} {norm_info['cleaned_name']} {norm_info['canonical_name']}", ""
     )
-    egg_query_context = f"{req.item_name} {norm_info['cleaned_name']} {norm_info['canonical_name']} {query_text}"
+    # 只用品名本身判斷蛋類；別名展開（如「麵包烘焙食品 … 蛋糕」）不算
+    egg_query_context = f"{req.item_name} {norm_info['cleaned_name']}"
 
     fb_key = (
         req.item_name
@@ -820,6 +917,11 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
         best = None
         confidence = 0.0
 
+    if best and str(best.get("factor_code") or "").startswith("EXT-"):
+        # 文獻推估係數仍可自動計入，但信心分數低於環境部係數，以便區分
+        confidence = min(confidence, EXT_FACTOR_CONFIDENCE)
+        best["confidence"] = confidence
+
     best_raw = factor_by_code.get(str((best or {}).get("factor_code") or ""), {})
     egg_mismatch = bool(
         best and _has_egg_mismatch(egg_query_context, {**best_raw, **best})
@@ -896,7 +998,8 @@ def align_item(req: AlignItemRequest) -> Dict[str, Any]:
             "source": est_source,
             "factor_source": est_source,
             "basis": conflict_reason,
-            "top3_candidates": top3,
+            # 關鍵字完全查不到時，仍以「字元相近」列出參考候選，方便管理者在審核頁直接挑選
+            "top3_candidates": top3 or _char_overlap_candidates(req.item_name, factors_all),
         }
 
     base_kg, direct_unit, hidden_unit = _split_carbon_units(best)

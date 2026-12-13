@@ -17,7 +17,13 @@ from ai_carbon_aligner import AlignItemRequest, align_item
 from carbon_moenv_service import load_estimation_config, to_display_category
 
 DISCOUNT_PATTERN = re.compile(r"折扣|折讓|折抵|特價調整|調整|滿額贈|點數折|差額")
-NON_CARBON_KEYWORDS = ("代收", "代繳", "手續費", "跨行", "物流費", "運費", "服務費")
+# 費用、儲值、點數等非實體商品，不列入碳排推估
+NON_CARBON_KEYWORDS = (
+    "代收", "代繳", "手續費", "跨行", "物流費", "運費", "服務費",
+    "平台費", "外送費", "外送服務", "小費", "會員費", "月費", "年費", "訂閱",
+    "儲值", "加值", "點數", "禮券", "禮物卡", "購物金", "預購訂金", "訂金",
+    "停車費", "清潔費", "保證金", "押金", "規費", "稅額", "營業稅",
+)
 ALIGN_WORKERS = 4
 
 
@@ -53,8 +59,12 @@ def to_slash_date(d: date) -> str:
 
 
 def is_carbon_item(name: str, amount: float) -> bool:
-    """折扣、代收費用等不是實體商品，不列入碳排推估。"""
-    if not name or amount <= 0:
+    """折扣、代收費用等不是實體商品，不列入碳排推估。
+
+    金額為 0 的品項（例：套餐內含的「雪碧-小」）仍是實際消費的商品，照常推估；
+    負數金額（折扣、優惠）才排除。
+    """
+    if not name or amount < 0:
         return False
     if DISCOUNT_PATTERN.search(name):
         return False

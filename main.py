@@ -21,13 +21,14 @@ import hashlib
 import json
 import logging
 import os
+import threading
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from admin_service import router as admin_router
 from ai_carbon_aligner import router as ai_carbon_router
-from carbon_moenv_service import SEED_JSON_PATH
+from carbon_moenv_service import EXTRA_JSON_PATH, SEED_JSON_PATH, load_seed_data
 from carbon_moenv_service import router as carbon_router
 from db import ensure_schema, try_get_db_connection
 from invoice_service import router as invoice_router
@@ -57,6 +58,15 @@ for r in (user_router, invoice_router, meal_router, ledger_router, notification_
     app.include_router(r)
 
 
+def _realign_existing_records() -> None:
+    try:
+        from backfill_carbon_records import realign_all
+
+        logger.info("係數庫已更新，重新推估既有紀錄：%s", realign_all())
+    except Exception as exc:
+        logger.warning("重新推估既有紀錄失敗：%s", exc)
+
+
 def sync_seed_factors() -> None:
     """種子檔（moenv_cfp_seed_data.json）有變動時同步至資料庫：
     - 新增／更新種子內的 MOENV 係數（含重新分類後的類別）
@@ -69,13 +79,15 @@ def sync_seed_factors() -> None:
         return
     try:
         raw = SEED_JSON_PATH.read_bytes()
+        if EXTRA_JSON_PATH.exists():  # 補充係數檔變動時也要重新同步
+            raw += EXTRA_JSON_PATH.read_bytes()
         version = hashlib.sha1(raw).hexdigest()
         with conn.cursor() as cur:
             cur.execute("SELECT meta_value FROM app_meta WHERE meta_key='seed_version'")
             row = cur.fetchone()
             if row and row["meta_value"] == version:
                 return
-            seed = json.loads(raw.decode("utf-8"))
+            seed = load_seed_data()
             src = seed.get("source") or {}
             rows = []
             for f in seed.get("emission_factors", []):
@@ -104,16 +116,17 @@ def sync_seed_factors() -> None:
                 """,
                 rows,
             )
-            keep = [r[0] for r in rows if r[0].startswith("MOENV-")]
-            if keep:
+            removed = 0
+            for prefix in ("MOENV-", "EXT-"):
+                keep = [r[0] for r in rows if r[0].startswith(prefix)]
+                if not keep:
+                    continue
                 ph = ",".join(["%s"] * len(keep))
                 cur.execute(
-                    f"DELETE FROM emission_factors WHERE factor_code LIKE 'MOENV-%%' AND factor_code NOT IN ({ph})",
-                    keep,
+                    f"DELETE FROM emission_factors WHERE factor_code LIKE %s AND factor_code NOT IN ({ph})",
+                    [prefix + "%", *keep],
                 )
-                removed = cur.rowcount
-            else:
-                removed = 0
+                removed += cur.rowcount
             cur.execute(
                 "INSERT INTO app_meta (meta_key, meta_value) VALUES ('seed_version', %s) "
                 "ON DUPLICATE KEY UPDATE meta_value=VALUES(meta_value)",
@@ -121,6 +134,8 @@ def sync_seed_factors() -> None:
             )
         conn.commit()
         logger.info("已同步 %d 筆種子係數，移除 %d 筆過時係數", len(rows), removed)
+        if row:  # 係數庫有更新（非第一次建立）：背景重新推估既有紀錄，不擋住啟動
+            threading.Thread(target=_realign_existing_records, daemon=True).start()
     except Exception as exc:
         logger.warning("同步種子係數失敗：%s", exc)
     finally:

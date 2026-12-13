@@ -14,6 +14,8 @@ router = APIRouter(prefix="/api/carbon", tags=["Carbon MOENV Service"])
 
 BASE_DIR = Path(__file__).resolve().parent
 SEED_JSON_PATH = BASE_DIR / "moenv_cfp_seed_data.json"
+# 文獻推估補充係數（EXT- 開頭，由 build_extra_factors.py 產生）：環境部查無的速食、便當、手搖飲、零食、非食品等
+EXTRA_JSON_PATH = BASE_DIR / "extra_emission_factors.json"
 CONFIG_JSON_PATH = BASE_DIR / "carbon_estimation_config.json"
 
 DEFAULT_CATEGORY_AVERAGES: Dict[str, Dict[str, Any]] = {
@@ -101,10 +103,27 @@ def get_carbon_split() -> Dict[str, Any]:
     }
 
 
+def load_extra_factors() -> List[Dict[str, Any]]:
+    """讀取文獻推估補充係數；檔案不存在或格式錯誤時回傳空清單。"""
+    if not EXTRA_JSON_PATH.exists():
+        return []
+    try:
+        with EXTRA_JSON_PATH.open("r", encoding="utf-8") as f:
+            return list(json.load(f).get("emission_factors") or [])
+    except Exception:
+        return []
+
+
 def load_seed_data() -> Dict[str, Any]:
+    """環境部種子係數 + 文獻推估補充係數（環境部優先，代碼不重複）。"""
     if SEED_JSON_PATH.exists():
         with SEED_JSON_PATH.open("r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
+        codes = {f.get("factor_code") for f in data.get("emission_factors", [])}
+        data["emission_factors"] = list(data.get("emission_factors", [])) + [
+            f for f in load_extra_factors() if f.get("factor_code") not in codes
+        ]
+        return data
     cfg = load_estimation_config()
     return {
         "source": {
