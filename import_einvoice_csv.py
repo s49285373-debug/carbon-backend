@@ -160,6 +160,10 @@ def build_invoices(header, rows):
             food.search(non_food.sub("", it["item_name"])) and it["amount"] >= 0 for it in inv["items"]
         ):
             inv["category_name"] = "餐飲消費"
+        # 財政部 CSV 的「發票金額」欄每列填的是該品項金額，不是整張總額：改用明細加總（含折扣負數）
+        items_sum = round(sum(float(it["amount"] or 0) for it in inv["items"]), 2)
+        if len(inv["items"]) > 1 or items_sum > 0:
+            inv["total_amount"] = max(items_sum, 0.0)
     return list(invoices.values()), skipped_void
 
 
